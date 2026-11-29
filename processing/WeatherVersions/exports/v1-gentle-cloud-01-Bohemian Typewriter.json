@@ -1,0 +1,18 @@
+{
+  "emotionScore": 50,
+  "poem": [
+    "A little ripple wanders",
+    "a curious turn of words",
+    "a little dream unfolds."
+  ],
+  "mood": "GENTLE",
+  "temperatureC": 12,
+  "humidityRH": 65,
+  "typingCharsPerSecond": 9.800000190734863,
+  "simulated": true,
+  "weather": "CLOUD",
+  "width": 384,
+  "version": "DOT WEATHER",
+  "font": "Bohemian Typewriter",
+  "height": 180
+}

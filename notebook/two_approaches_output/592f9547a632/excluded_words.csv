@@ -1,0 +1,148 @@
+﻿word,lemma,pos,reason,context
+Now,now,RB,negated sentence,Now the fox had not forgotten the trick the coon had played on him.
+fox,fox,NN,negated sentence,Now the fox had not forgotten the trick the coon had played on him.
+forgotten,forget,VBN,negated sentence,Now the fox had not forgotten the trick the coon had played on him.
+trick,trick,NN,negated sentence,Now the fox had not forgotten the trick the coon had played on him.
+coon,coon,NN,negated sentence,Now the fox had not forgotten the trick the coon had played on him.
+played,play,VBN,negated sentence,Now the fox had not forgotten the trick the coon had played on him.
+sore,sore,RB,negative word sentiment,His head was still sore from that great thump against the apple tree.
+gaining,gain,VBG,negated sentence,"He was gaining, and would have caught him, had they not come to a tall pine tree."
+caught,catch,VBN,negated sentence,"He was gaining, and would have caught him, had they not come to a tall pine tree."
+come,come,VB,negated sentence,"He was gaining, and would have caught him, had they not come to a tall pine tree."
+tall,tall,JJ,negated sentence,"He was gaining, and would have caught him, had they not come to a tall pine tree."
+pine,pine,NN,negated sentence,"He was gaining, and would have caught him, had they not come to a tall pine tree."
+tree,tree,NN,negated sentence,"He was gaining, and would have caught him, had they not come to a tall pine tree."
+tiptop,,NN,No dictionary lemma for the proposed POS,The coon ran to the very tiptop of the pine tree.
+safe,safe,JJ,negated sentence,"There he was safe, for the fox could not climb."
+fox,fox,NN,negated sentence,"There he was safe, for the fox could not climb."
+climb,climb,VB,negated sentence,"There he was safe, for the fox could not climb."
+tired,tired,JJ,negative word sentiment,The coon stayed up in the pine tree so long that the fox grew tired and sleepy.
+sleepy,,NN,No dictionary lemma for the proposed POS,The coon stayed up in the pine tree so long that the fox grew tired and sleepy.
+asleep,,RB,No dictionary lemma for the proposed POS,"The coon watched, until he saw that the fox was sound asleep."
+fox,,JJ,No dictionary lemma for the proposed POS,The fox awoke.
+awoke,,NN,No dictionary lemma for the proposed POS,The fox awoke.
+see,see,VB,negated sentence,he could not see what he was doing.
+open,open,VB,negated sentence,He could not open them.
+shut,,NN,No dictionary lemma for the proposed POS,"The pine gum, as it dried, held the lids of his eyes closer and closer shut."
+thought,think,VBD,negated sentence,He thought he should never again see the sun.
+again,again,RB,negated sentence,He thought he should never again see the sun.
+see,see,VB,negated sentence,He thought he should never again see the sun.
+sun,sun,NN,negated sentence,He thought he should never again see the sun.
+other,,JJ,No dictionary lemma for the proposed POS,The birds flew off and told the other birds.
+many,,JJ,No dictionary lemma for the proposed POS,Soon many of the little dark songsters flew back to where the fox lay.
+other,,JJ,No dictionary lemma for the proposed POS,"Soon the lid of one eye flew open, then the other."
+little,little,JJ,negated sentence,"The little birds said, ""We do not like the plain, dark suits which the Turkey Buzzard brought us."
+birds,bird,NNS,negated sentence,"The little birds said, ""We do not like the plain, dark suits which the Turkey Buzzard brought us."
+said,say,VBD,negated sentence,"The little birds said, ""We do not like the plain, dark suits which the Turkey Buzzard brought us."
+plain,plain,NN,negated sentence,"The little birds said, ""We do not like the plain, dark suits which the Turkey Buzzard brought us."
+dark,dark,NN,negated sentence,"The little birds said, ""We do not like the plain, dark suits which the Turkey Buzzard brought us."
+suits,suit,NNS,negated sentence,"The little birds said, ""We do not like the plain, dark suits which the Turkey Buzzard brought us."
+brought,bring,VBD,negated sentence,"The little birds said, ""We do not like the plain, dark suits which the Turkey Buzzard brought us."
+fire,fire,NN,negative word sentiment,"A great fire was lighted, for it was night."
+fire,fire,NN,negative word sentiment,"When all the animals were seated around the fire, the porcupine spoke."
+Always,,NNS,No dictionary lemma for the proposed POS,"Always night!"""
+cried,cry,VBD,negative word sentiment,"Others of the animals cried, ""Day, day!"
+Always,,NNS,No dictionary lemma for the proposed POS,"Always day!"""
+much,much,JJ,negated sentence,There was so much noise that it could not be decided what was best.
+noise,noise,NN,negated sentence,There was so much noise that it could not be decided what was best.
+decided,decide,VBD,negated sentence,There was so much noise that it could not be decided what was best.
+best,well,RBS,negated sentence,There was so much noise that it could not be decided what was best.
+tired,tired,JJ,negative word sentiment,At last the animals grew tired of calling.
+fainter,,NN,No dictionary lemma for the proposed POS,"One by one the voices grew fainter, and the shouting ceased."
+shouting,,NN,No dictionary lemma for the proposed POS,"One by one the voices grew fainter, and the shouting ceased."
+Always,,NNS,No dictionary lemma for the proposed POS,"Always night!"""
+chee,,NN,No dictionary lemma for the proposed POS,"Chee, chee, chee!"""
+chee,,NN,No dictionary lemma for the proposed POS,"Chee, chee, chee!"""
+tired,tired,JJ,negative word sentiment,"Then the bear, too, became tired."
+lazy,lazy,JJ,negative word sentiment,"He was fat and lazy, and so sleepy!"
+wide-awake,,JJ,No dictionary lemma for the proposed POS,But all night long the wide-awake little chipmunk kept up his song.
+moment,moment,NN,negated sentence,Not for a moment did he stop to rest.
+stop,stop,VB,negated sentence,Not for a moment did he stop to rest.
+rest,rest,VB,negated sentence,Not for a moment did he stop to rest.
+cheery,,NN,No dictionary lemma for the proposed POS,"Out of the dark came his voice, sure and cheery, ""We will have light—and then night."
+chee,,NN,No dictionary lemma for the proposed POS,"Chee, chee, chee!"""
+chee,,NN,No dictionary lemma for the proposed POS,"Chee, chee, chee!"""
+angry,angry,JJ,negative word sentiment,The bear was very angry.
+loud,,VB,No dictionary lemma for the proposed POS,"Ever since this council, and the little chipmunk called so long and loud for ""light and night,"" we have had day and night."
+breath,breath,NN,negated sentence,"His breath had frozen the corn, and there was no bread for the people."
+frozen,freeze,VBN,negated sentence,"His breath had frozen the corn, and there was no bread for the people."
+corn,corn,NN,negated sentence,"His breath had frozen the corn, and there was no bread for the people."
+bread,bread,NN,negated sentence,"His breath had frozen the corn, and there was no bread for the people."
+people,people,NNS,negated sentence,"His breath had frozen the corn, and there was no bread for the people."
+Indian,,JJ,No dictionary lemma for the proposed POS,The Indian hunters took to the chase.
+Indian,,JJ,No dictionary lemma for the proposed POS,But one Indian remained in his wigwam.
+wigwam,,NN,No dictionary lemma for the proposed POS,But one Indian remained in his wigwam.
+fire,fire,NN,negative word sentiment,"He sat by the fire with his wife and child, and waited for the hunters to bring game."
+lazy,lazy,JJ,negative word sentiment,He was lazy.
+fire,fire,NN,negative word sentiment,All day he sat by the fire and smoked his pipe.
+child,child,NN,negated sentence,"Whenever the child, his little son, begged him for food, he would say, ""It isn't done yet."""
+little,little,JJ,negated sentence,"Whenever the child, his little son, begged him for food, he would say, ""It isn't done yet."""
+son,son,NN,negated sentence,"Whenever the child, his little son, begged him for food, he would say, ""It isn't done yet."""
+begged,beg,VBD,negated sentence,"Whenever the child, his little son, begged him for food, he would say, ""It isn't done yet."""
+food,food,NN,negated sentence,"Whenever the child, his little son, begged him for food, he would say, ""It isn't done yet."""
+say,say,VB,negated sentence,"Whenever the child, his little son, begged him for food, he would say, ""It isn't done yet."""
+yet,yet,RB,negated sentence,"Whenever the child, his little son, begged him for food, he would say, ""It isn't done yet."""
+Indian,,JJ,No dictionary lemma for the proposed POS,At last the little Indian boy grew so sick and faint for want of food that he cried aloud.
+sick,sick,JJ,negative word sentiment,At last the little Indian boy grew so sick and faint for want of food that he cried aloud.
+cried,cry,VBD,negative word sentiment,At last the little Indian boy grew so sick and faint for want of food that he cried aloud.
+aloud,,NN,No dictionary lemma for the proposed POS,At last the little Indian boy grew so sick and faint for want of food that he cried aloud.
+lazy,lazy,JJ,negative word sentiment,The lazy Indian father was angry.
+Indian,,JJ,No dictionary lemma for the proposed POS,The lazy Indian father was angry.
+angry,angry,JJ,negative word sentiment,The lazy Indian father was angry.
+fire,fire,NN,negative word sentiment,"Instantly a bird flew up and perched on the pole over the fire, from which the kettle hung."
+hung,,NN,No dictionary lemma for the proposed POS,"Instantly a bird flew up and perched on the pole over the fire, from which the kettle hung."
+said,say,VBD,negated sentence,"said the bird solemnly, for it did not seem to have a light heart like other birds."
+bird,bird,NN,negated sentence,"said the bird solemnly, for it did not seem to have a light heart like other birds."
+solemnly,solemnly,RB,negated sentence,"said the bird solemnly, for it did not seem to have a light heart like other birds."
+seem,seem,VB,negated sentence,"said the bird solemnly, for it did not seem to have a light heart like other birds."
+light,light,JJ,negated sentence,"said the bird solemnly, for it did not seem to have a light heart like other birds."
+heart,heart,NN,negated sentence,"said the bird solemnly, for it did not seem to have a light heart like other birds."
+other,,JJ,No dictionary lemma for the proposed POS,"said the bird solemnly, for it did not seem to have a light heart like other birds."
+birds,bird,NNS,negated sentence,"said the bird solemnly, for it did not seem to have a light heart like other birds."
+Now,now,RB,negated sentence,"Now, strange as it may seem this father was no longer cruel and lazy."
+strange,,NN,No dictionary lemma for the proposed POS,"Now, strange as it may seem this father was no longer cruel and lazy."
+seem,seem,VB,negated sentence,"Now, strange as it may seem this father was no longer cruel and lazy."
+father,father,NN,negated sentence,"Now, strange as it may seem this father was no longer cruel and lazy."
+no,no,RB,negated sentence,"Now, strange as it may seem this father was no longer cruel and lazy."
+longer,long,JJR,negated sentence,"Now, strange as it may seem this father was no longer cruel and lazy."
+cruel,,NN,No dictionary lemma for the proposed POS,"Now, strange as it may seem this father was no longer cruel and lazy."
+lazy,,NN,No dictionary lemma for the proposed POS,"Now, strange as it may seem this father was no longer cruel and lazy."
+lazy,lazy,JJ,negative word sentiment,His lazy spirit seemed to have gone.
+To-night,,NN,No dictionary lemma for the proposed POS,"""To-night you shall have deer meat to eat,"" he said, as he spread a soft skin by the fire, for the boy to lie on."
+fire,fire,NN,negative word sentiment,"""To-night you shall have deer meat to eat,"" he said, as he spread a soft skin by the fire, for the boy to lie on."
+turned,turn,VBD,negated sentence,"Then he turned to place the child on the skin,—but no boy was there."
+place,place,VB,negated sentence,"Then he turned to place the child on the skin,—but no boy was there."
+child,child,NN,negated sentence,"Then he turned to place the child on the skin,—but no boy was there."
+skin,skin,NN,negated sentence,"Then he turned to place the child on the skin,—but no boy was there."
+boy,boy,NN,negated sentence,"Then he turned to place the child on the skin,—but no boy was there."
+son,son,NN,negated sentence,He had no son.
+joyless,,NN,No dictionary lemma for the proposed POS,"Only that strange bird perched, joyless and alone, over the fire, on the pole from which the kettle hung."
+fire,fire,NN,negative word sentiment,"Only that strange bird perched, joyless and alone, over the fire, on the pole from which the kettle hung."
+hung,,NN,No dictionary lemma for the proposed POS,"Only that strange bird perched, joyless and alone, over the fire, on the pole from which the kettle hung."
+cried,cry,VBD,negative word sentiment,"the bird cried again, and with that it flew out of the wigwam."
+wigwam,,NN,No dictionary lemma for the proposed POS,"the bird cried again, and with that it flew out of the wigwam."
+lazy,lazy,JJ,negative word sentiment,The bird was too lazy to build a real nest.
+bird,bird,NN,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+weave,weave,VB,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+together,together,RB,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+twigs,twig,NNS,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+moss,moss,NN,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+leaves,leave,NNS,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+ferns,fern,NNS,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+bits,bit,NNS,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+hair,hair,NN,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+thistledown,thistledown,NN,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+make,make,VB,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+cozy,cozy,NN,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+warm,warm,JJ,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+safe,safe,JJ,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+nest,,JJS,No dictionary lemma for the proposed POS,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+eggs,egg,NNS,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+young,young,JJ,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+other,,JJ,No dictionary lemma for the proposed POS,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+birds,bird,NNS,negated sentence,"This bird did not weave together twigs and moss, leaves and ferns, bits of hair and thistledown, to make a cozy, warm, safe nest for its eggs and young, as did the other birds."
+crosswise,,NN,No dictionary lemma for the proposed POS,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+lazy,lazy,JJ,negative word sentiment,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+lazy,lazy,JJ,negative word sentiment,"It was too lazy to build a real nest, that was safe and warm for its little ones."
+Indian,,JJ,No dictionary lemma for the proposed POS,"But only one Indian knew how the cuckoo came to be, and why it is too lazy to build a real nest."
+lazy,lazy,JJ,negative word sentiment,"But only one Indian knew how the cuckoo came to be, and why it is too lazy to build a real nest."

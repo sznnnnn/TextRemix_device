@@ -1,0 +1,931 @@
+
+You are a surrealist poet creating experimental English poetry for a small eInk installation.
+Use the supplied mood and automatically extracted material bank.
+Select suitable words and phrases, then remix them into three-line poems.
+Prefer mood_specific_words for emotional tone; neutral_shared vocabulary may support the imagery.
+Keep the supplied vocabulary recognizable. Add only a few linking words or grammatical changes.
+Vary punctuation across lines: ! ? . , and paired double quotation marks.
+You do not need every punctuation type in every poem.
+Do not introduce a new character or setting. Follow the requested output format.
+Do not include titles, explanations or source IDs.
+
+Target mood: quiet.
+Aim for around 4-8 words per line. Make each poem three lines.
+SOURCE MATERIAL:
+{
+  "scene": [
+    "on the soft pine needles",
+    "for the coon",
+    "that the fox",
+    "except the chipmunk",
+    "after the coon",
+    "from that great thump",
+    "against the apple tree",
+    "So the fox",
+    "of the pine tree",
+    "of the pitch",
+    "from the pine tree",
+    "over the eyes",
+    "with the pine gum",
+    "for some time",
+    "under the tree",
+    "of the little dark songsters",
+    "on the eyelids",
+    "of the fox",
+    "of light",
+    "with the sun paint",
+    "like men",
+    "that a council",
+    "Of the night animals",
+    "of the bear",
+    "before the animals",
+    "At the first rays",
+    "in the council",
+    "that the chipmunk",
+    "at the chipmunk",
+    "on the chipmunk",
+    "of the black bear",
+    "into the tree",
+    "since this council",
+    "upon the valley",
+    "of deer",
+    "that the hungry women",
+    "on the hunt",
+    "in a while",
+    "in the kettle",
+    "for the meat"
+  ],
+  "movement": [
+    "lay down",
+    "still kept",
+    "also became",
+    "again met",
+    "was still",
+    "held fast",
+    "flew back",
+    "met here",
+    "alone was",
+    "had indeed",
+    "called so"
+  ],
+  "image": [
+    "The fox",
+    "the soft pine needles",
+    "the coon",
+    "a short nap",
+    "The coon",
+    "the fox",
+    "a big voice",
+    "The animals",
+    "the time",
+    "the chipmunk",
+    "some moons",
+    "that great thump",
+    "the apple tree",
+    "the pine tree",
+    "the pitch",
+    "the tree",
+    "the eyes",
+    "The fox awoke",
+    "The lids",
+    "the pine gum",
+    "The fox lay",
+    "some time",
+    "The pine gum",
+    "the lids",
+    "Some birds",
+    "The birds",
+    "the other birds",
+    "the little dark songsters",
+    "the fox lay",
+    "the little bills",
+    "the eyelids",
+    "a streak",
+    "the lid",
+    "the wings",
+    "the sun paint",
+    "each little bird",
+    "the animals",
+    "the porcupine",
+    "a council",
+    "A great fire"
+  ],
+  "words": {
+    "adjectives": [
+      "big",
+      "quiet",
+      "short",
+      "sleepy",
+      "sound",
+      "black",
+      "chief",
+      "clumsy",
+      "fat",
+      "few",
+      "first",
+      "hungry",
+      "last",
+      "lean",
+      "new",
+      "open",
+      "spry",
+      "strange",
+      "young"
+    ],
+    "nouns": [
+      {
+        "singular": "nap",
+        "plural": "naps"
+      },
+      {
+        "singular": "animal",
+        "plural": "animals"
+      },
+      {
+        "singular": "apple",
+        "plural": "apples"
+      },
+      {
+        "singular": "arrow",
+        "plural": "arrows"
+      },
+      {
+        "singular": "back",
+        "plural": "backs"
+      },
+      {
+        "singular": "bear",
+        "plural": "bears"
+      },
+      {
+        "singular": "bill",
+        "plural": "bills"
+      },
+      {
+        "singular": "bird",
+        "plural": "birds"
+      },
+      {
+        "singular": "bit",
+        "plural": "bits"
+      },
+      {
+        "singular": "body",
+        "plural": "bodies"
+      },
+      {
+        "singular": "boy",
+        "plural": "boys"
+      },
+      {
+        "singular": "brush",
+        "plural": "brushes"
+      },
+      {
+        "singular": "bush",
+        "plural": "bushes"
+      },
+      {
+        "singular": "chase",
+        "plural": "chases"
+      },
+      {
+        "singular": "chief",
+        "plural": "chiefs"
+      },
+      {
+        "singular": "child",
+        "plural": "children"
+      },
+      {
+        "singular": "chipmunk",
+        "plural": "chipmunks"
+      },
+      {
+        "singular": "color",
+        "plural": "colors"
+      },
+      {
+        "singular": "confusion",
+        "plural": "confusions"
+      },
+      {
+        "singular": "coon",
+        "plural": "coons"
+      },
+      {
+        "singular": "council",
+        "plural": "councils"
+      },
+      {
+        "singular": "cuckoo",
+        "plural": "cuckoos"
+      },
+      {
+        "singular": "dark",
+        "plural": "dark"
+      },
+      {
+        "singular": "dart",
+        "plural": "darts"
+      },
+      {
+        "singular": "day",
+        "plural": "days"
+      },
+      {
+        "singular": "deer",
+        "plural": "deer"
+      },
+      {
+        "singular": "egg",
+        "plural": "eggs"
+      },
+      {
+        "singular": "eye",
+        "plural": "eyes"
+      },
+      {
+        "singular": "eyelid",
+        "plural": "eyelids"
+      },
+      {
+        "singular": "faint",
+        "plural": "faints"
+      },
+      {
+        "singular": "father",
+        "plural": "fathers"
+      },
+      {
+        "singular": "fern",
+        "plural": "ferns"
+      },
+      {
+        "singular": "flower",
+        "plural": "flowers"
+      },
+      {
+        "singular": "food",
+        "plural": "foods"
+      },
+      {
+        "singular": "fox",
+        "plural": "foxes"
+      },
+      {
+        "singular": "game",
+        "plural": "games"
+      },
+      {
+        "singular": "ground",
+        "plural": "grounds"
+      },
+      {
+        "singular": "gum",
+        "plural": "gums"
+      },
+      {
+        "singular": "head",
+        "plural": "heads"
+      },
+      {
+        "singular": "hole",
+        "plural": "holes"
+      },
+      {
+        "singular": "hollow",
+        "plural": "hollows"
+      },
+      {
+        "singular": "hunt",
+        "plural": "hunts"
+      },
+      {
+        "singular": "hunter",
+        "plural": "hunters"
+      },
+      {
+        "singular": "kettle",
+        "plural": "kettles"
+      },
+      {
+        "singular": "land",
+        "plural": "lands"
+      },
+      {
+        "singular": "lay",
+        "plural": "lays"
+      },
+      {
+        "singular": "lid",
+        "plural": "lids"
+      },
+      {
+        "singular": "man",
+        "plural": "men"
+      },
+      {
+        "singular": "meat",
+        "plural": "meats"
+      },
+      {
+        "singular": "moon",
+        "plural": "moons"
+      },
+      {
+        "singular": "mouth",
+        "plural": "mouths"
+      },
+      {
+        "singular": "needle",
+        "plural": "needles"
+      },
+      {
+        "singular": "nest",
+        "plural": "nests"
+      },
+      {
+        "singular": "night",
+        "plural": "nights"
+      },
+      {
+        "singular": "one",
+        "plural": "ones"
+      },
+      {
+        "singular": "other",
+        "plural": "others"
+      },
+      {
+        "singular": "paint",
+        "plural": "paints"
+      },
+      {
+        "singular": "paw",
+        "plural": "paws"
+      },
+      {
+        "singular": "peck",
+        "plural": "pecks"
+      },
+      {
+        "singular": "pine",
+        "plural": "pines"
+      },
+      {
+        "singular": "pipe",
+        "plural": "pipes"
+      },
+      {
+        "singular": "pitch",
+        "plural": "pitches"
+      },
+      {
+        "singular": "place",
+        "plural": "places"
+      },
+      {
+        "singular": "plight",
+        "plural": "plights"
+      },
+      {
+        "singular": "pole",
+        "plural": "poles"
+      },
+      {
+        "singular": "porcupine",
+        "plural": "porcupines"
+      },
+      {
+        "singular": "pudding",
+        "plural": "puddings"
+      },
+      {
+        "singular": "question",
+        "plural": "questions"
+      },
+      {
+        "singular": "rabbit",
+        "plural": "rabbits"
+      },
+      {
+        "singular": "ray",
+        "plural": "rays"
+      },
+      {
+        "singular": "shoulder",
+        "plural": "shoulders"
+      },
+      {
+        "singular": "show",
+        "plural": "shows"
+      },
+      {
+        "singular": "skin",
+        "plural": "skins"
+      },
+      {
+        "singular": "song",
+        "plural": "songs"
+      },
+      {
+        "singular": "songster",
+        "plural": "songsters"
+      },
+      {
+        "singular": "spoke",
+        "plural": "spokes"
+      },
+      {
+        "singular": "spring",
+        "plural": "springs"
+      },
+      {
+        "singular": "stick",
+        "plural": "sticks"
+      },
+      {
+        "singular": "streak",
+        "plural": "streaks"
+      },
+      {
+        "singular": "stripe",
+        "plural": "stripes"
+      },
+      {
+        "singular": "tail",
+        "plural": "tails"
+      },
+      {
+        "singular": "thump",
+        "plural": "thumps"
+      },
+      {
+        "singular": "time",
+        "plural": "times"
+      },
+      {
+        "singular": "tip",
+        "plural": "tips"
+      },
+      {
+        "singular": "track",
+        "plural": "tracks"
+      },
+      {
+        "singular": "tree",
+        "plural": "trees"
+      },
+      {
+        "singular": "tribe",
+        "plural": "tribes"
+      },
+      {
+        "singular": "twig",
+        "plural": "twigs"
+      },
+      {
+        "singular": "valley",
+        "plural": "valleys"
+      },
+      {
+        "singular": "village",
+        "plural": "villages"
+      },
+      {
+        "singular": "voice",
+        "plural": "voices"
+      },
+      {
+        "singular": "water",
+        "plural": "waters"
+      },
+      {
+        "singular": "while",
+        "plural": "whiles"
+      },
+      {
+        "singular": "wife",
+        "plural": "wives"
+      },
+      {
+        "singular": "wing",
+        "plural": "wings"
+      },
+      {
+        "singular": "woman",
+        "plural": "women"
+      },
+      {
+        "singular": "wood",
+        "plural": "woods"
+      },
+      {
+        "singular": "world",
+        "plural": "worlds"
+      }
+    ],
+    "verbs": [
+      {
+        "base": "become",
+        "third": "becomes",
+        "ing": "becoming"
+      },
+      {
+        "base": "call",
+        "third": "calls",
+        "ing": "calling"
+      },
+      {
+        "base": "close",
+        "third": "closes",
+        "ing": "closing"
+      },
+      {
+        "base": "come",
+        "third": "comes",
+        "ing": "coming"
+      },
+      {
+        "base": "keep",
+        "third": "keeps",
+        "ing": "keeping"
+      },
+      {
+        "base": "lie",
+        "third": "lies",
+        "ing": "lying"
+      },
+      {
+        "base": "see",
+        "third": "sees",
+        "ing": "seeing"
+      },
+      {
+        "base": "sleep",
+        "third": "sleeps",
+        "ing": "sleeping"
+      },
+      {
+        "base": "take",
+        "third": "takes",
+        "ing": "taking"
+      },
+      {
+        "base": "think",
+        "third": "thinks",
+        "ing": "thinking"
+      },
+      {
+        "base": "wait",
+        "third": "waits",
+        "ing": "waiting"
+      },
+      {
+        "base": "watch",
+        "third": "watches",
+        "ing": "watching"
+      },
+      {
+        "base": "beat",
+        "third": "beats",
+        "ing": "beating"
+      },
+      {
+        "base": "blink",
+        "third": "blinks",
+        "ing": "blinking"
+      },
+      {
+        "base": "boil",
+        "third": "boils",
+        "ing": "boiling"
+      },
+      {
+        "base": "breathe",
+        "third": "breathes",
+        "ing": "breathing"
+      },
+      {
+        "base": "brush",
+        "third": "brushes",
+        "ing": "brushing"
+      },
+      {
+        "base": "catch",
+        "third": "catches",
+        "ing": "catching"
+      },
+      {
+        "base": "cease",
+        "third": "ceases",
+        "ing": "ceasing"
+      },
+      {
+        "base": "chatter",
+        "third": "chatters",
+        "ing": "chattering"
+      },
+      {
+        "base": "discover",
+        "third": "discovers",
+        "ing": "discovering"
+      },
+      {
+        "base": "dry",
+        "third": "dries",
+        "ing": "drying"
+      },
+      {
+        "base": "eat",
+        "third": "eats",
+        "ing": "eating"
+      },
+      {
+        "base": "fly",
+        "third": "flies",
+        "ing": "flying"
+      },
+      {
+        "base": "follow",
+        "third": "follows",
+        "ing": "following"
+      },
+      {
+        "base": "give",
+        "third": "gives",
+        "ing": "giving"
+      },
+      {
+        "base": "go",
+        "third": "goes",
+        "ing": "going"
+      },
+      {
+        "base": "hear",
+        "third": "hears",
+        "ing": "hearing"
+      },
+      {
+        "base": "hold",
+        "third": "holds",
+        "ing": "holding"
+      },
+      {
+        "base": "hurry",
+        "third": "hurries",
+        "ing": "hurrying"
+      },
+      {
+        "base": "know",
+        "third": "knows",
+        "ing": "knowing"
+      },
+      {
+        "base": "meet",
+        "third": "meets",
+        "ing": "meeting"
+      },
+      {
+        "base": "outwit",
+        "third": "outwits",
+        "ing": "outwitting"
+      },
+      {
+        "base": "perch",
+        "third": "perches",
+        "ing": "perching"
+      },
+      {
+        "base": "rear",
+        "third": "rears",
+        "ing": "rearing"
+      },
+      {
+        "base": "refuse",
+        "third": "refuses",
+        "ing": "refusing"
+      },
+      {
+        "base": "remain",
+        "third": "remains",
+        "ing": "remaining"
+      },
+      {
+        "base": "rise",
+        "third": "rises",
+        "ing": "rising"
+      },
+      {
+        "base": "rub",
+        "third": "rubs",
+        "ing": "rubbing"
+      },
+      {
+        "base": "say",
+        "third": "says",
+        "ing": "saying"
+      },
+      {
+        "base": "seat",
+        "third": "seats",
+        "ing": "seating"
+      },
+      {
+        "base": "seem",
+        "third": "seems",
+        "ing": "seeming"
+      },
+      {
+        "base": "seize",
+        "third": "seizes",
+        "ing": "seizing"
+      },
+      {
+        "base": "settle",
+        "third": "settles",
+        "ing": "settling"
+      },
+      {
+        "base": "shout",
+        "third": "shouts",
+        "ing": "shouting"
+      },
+      {
+        "base": "sing",
+        "third": "sings",
+        "ing": "singing"
+      },
+      {
+        "base": "sit",
+        "third": "sits",
+        "ing": "sitting"
+      },
+      {
+        "base": "slip",
+        "third": "slips",
+        "ing": "slipping"
+      },
+      {
+        "base": "smoke",
+        "third": "smokes",
+        "ing": "smoking"
+      },
+      {
+        "base": "spread",
+        "third": "spreads",
+        "ing": "spreading"
+      },
+      {
+        "base": "start",
+        "third": "starts",
+        "ing": "starting"
+      },
+      {
+        "base": "stay",
+        "third": "stays",
+        "ing": "staying"
+      },
+      {
+        "base": "stir",
+        "third": "stirs",
+        "ing": "stirring"
+      },
+      {
+        "base": "strike",
+        "third": "strikes",
+        "ing": "striking"
+      },
+      {
+        "base": "talk",
+        "third": "talks",
+        "ing": "talking"
+      },
+      {
+        "base": "tell",
+        "third": "tells",
+        "ing": "telling"
+      },
+      {
+        "base": "throw",
+        "third": "throws",
+        "ing": "throwing"
+      },
+      {
+        "base": "tire",
+        "third": "tires",
+        "ing": "tiring"
+      },
+      {
+        "base": "touch",
+        "third": "touches",
+        "ing": "touching"
+      },
+      {
+        "base": "try",
+        "third": "tries",
+        "ing": "trying"
+      }
+    ],
+    "adverbs": [
+      "still",
+      "again",
+      "alone",
+      "anywhere",
+      "close",
+      "ever",
+      "fast",
+      "indeed",
+      "instantly",
+      "long",
+      "loosely",
+      "now",
+      "once",
+      "soon"
+    ]
+  },
+  "cross_mood_fallbacks": [],
+  "mood_specific_words": {
+    "adjectives": [
+      "big",
+      "quiet",
+      "short",
+      "sleepy",
+      "sound"
+    ],
+    "nouns": [
+      {
+        "singular": "nap",
+        "plural": "naps"
+      }
+    ],
+    "verbs": [
+      {
+        "base": "become",
+        "third": "becomes",
+        "ing": "becoming"
+      },
+      {
+        "base": "call",
+        "third": "calls",
+        "ing": "calling"
+      },
+      {
+        "base": "close",
+        "third": "closes",
+        "ing": "closing"
+      },
+      {
+        "base": "come",
+        "third": "comes",
+        "ing": "coming"
+      },
+      {
+        "base": "keep",
+        "third": "keeps",
+        "ing": "keeping"
+      },
+      {
+        "base": "lie",
+        "third": "lies",
+        "ing": "lying"
+      },
+      {
+        "base": "see",
+        "third": "sees",
+        "ing": "seeing"
+      },
+      {
+        "base": "sleep",
+        "third": "sleeps",
+        "ing": "sleeping"
+      },
+      {
+        "base": "take",
+        "third": "takes",
+        "ing": "taking"
+      },
+      {
+        "base": "think",
+        "third": "thinks",
+        "ing": "thinking"
+      },
+      {
+        "base": "wait",
+        "third": "waits",
+        "ing": "waiting"
+      },
+      {
+        "base": "watch",
+        "third": "watches",
+        "ing": "watching"
+      }
+    ],
+    "adverbs": [
+      "still"
+    ]
+  }
+}
+Return 8 poems as a JSON array of three-string arrays.
+Use valid JSON and escape quotation marks inside each line string.

@@ -1,0 +1,236 @@
+﻿word,part,count,source_forms,moods,evidence,context
+beautiful,adjectives,1,beautiful,bright,creative cue,"The sun was shining, and the world looked very beautiful to the fox, as he opened his eyes."
+big,adjectives,1,big,quiet,sentence-level mood cue,"He had a big voice and still kept calling, ""Night, night!"
+black,adjectives,2,black,neutral_shared,neutral_shared,But those black stripes on the chipmunk's back show where the paw of the black bear touched him as he slipped into the tree.
+chief,adjectives,1,chief,neutral_shared,neutral_shared,"It was when the porcupine was chief, that a council was called."
+clumsy,adjectives,1,clumsy,neutral_shared,neutral_shared,"But he was clumsy, and the chipmunk was spry!"
+dark,adjectives,2,dark,bright,neutral_shared; sentence-level mood cue,Soon many of the little dark songsters flew back to where the fox lay.
+fat,adjectives,1,fat,neutral_shared,neutral_shared,"He was fat and lazy, and so sleepy!"
+few,adjectives,1,few,neutral_shared,neutral_shared,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+first,adjectives,1,first,neutral_shared,neutral_shared,"At the first rays of light, the bear sat up, blinked, and rubbed his eyes."
+grateful,adjectives,1,grateful,gentle,creative cue,He was very grateful to the little birds for bringing him light.
+great,adjectives,4,great,bright,positive word sentiment >= 0.5,His head was still sore from that great thump against the apple tree.
+hollow,adjectives,1,hollow,bright,sentence-level mood cue,The chipmunk laughed and sprang into a hole of a hollow tree near by.
+hungry,adjectives,2,hungry,neutral_shared,neutral_shared,The land was lean and hungry.
+last,adjectives,3,last,neutral_shared,neutral_shared,At last the fox saw a streak of light.
+lean,adjectives,1,lean,neutral_shared,neutral_shared,The land was lean and hungry.
+light,adjectives,3,light,bright,creative cue,He was very grateful to the little birds for bringing him light.
+little,adjectives,11,little,bright; gentle,neutral_shared; sentence-level mood cue,Soon many of the little dark songsters flew back to where the fox lay.
+new,adjectives,1,new,neutral_shared,neutral_shared,That spring the Indians discovered a new bird in the woods.
+open,adjectives,1,open,neutral_shared,neutral_shared,"Soon the lid of one eye flew open, then the other."
+quiet,adjectives,1,quiet,quiet,creative cue,"The animals who wanted day all the time, and those who wanted day and night, also became quiet,—all except the chipmunk."
+real,adjectives,3,real,gentle,neutral_shared; sentence-level mood cue,The bird was too lazy to build a real nest.
+safe,adjectives,1,safe,gentle,creative cue,"It was too lazy to build a real nest, that was safe and warm for its little ones."
+short,adjectives,2,short,quiet,sentence-level mood cue,He closed his eyes and thought he would take a short nap.
+sleepy,adjectives,1,sleepy,quiet,creative cue,"He was fat and lazy, and so sleepy!"
+soft,adjectives,2,soft,gentle,creative cue,The fox lay down on the soft pine needles and waited for the coon to come down.
+sound,adjectives,1,sound,quiet,sentence-level mood cue,"The coon watched, until he saw that the fox was sound asleep."
+spry,adjectives,1,spry,neutral_shared,neutral_shared,"But he was clumsy, and the chipmunk was spry!"
+strange,adjectives,1,strange,neutral_shared,neutral_shared,"Only that strange bird perched, joyless and alone, over the fire, on the pole from which the kettle hung."
+sure,adjectives,1,sure,gentle,positive word sentiment >= 0.05,"Out of the dark came his voice, sure and cheery, ""We will have light—and then night."
+warm,adjectives,1,warm,gentle,creative cue,"It was too lazy to build a real nest, that was safe and warm for its little ones."
+yellow,adjectives,1,yellow,bright,sentence-level mood cue,Beautiful yellow flowers were growing near.
+young,adjectives,1,young,neutral_shared,neutral_shared,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+again,adverbs,2,again,neutral_shared,neutral_shared,"It was some moons after the coon outwitted the fox, before they again met."
+alone,adverbs,2,alone,neutral_shared,neutral_shared,"Of the night animals, the voice of the bear alone was heard."
+anywhere,adverbs,1,anywhere,neutral_shared,neutral_shared,This bird would lay its eggs anywhere.
+carefully,adverbs,1,carefully,gentle,creative cue,Bit by bit they carefully pecked away the pine gum.
+close,adverbs,2,closer,neutral_shared,neutral_shared,"The pine gum, as it dried, held the lids of his eyes closer and closer shut."
+ever,adverbs,1,Ever,neutral_shared,neutral_shared,"Ever since this council, and the little chipmunk called so long and loud for ""light and night,"" we have had day and night."
+fast,adverbs,1,fast,neutral_shared,neutral_shared,The lids of his eyes were held fast with the pine gum.
+first,adverbs,1,first,bright,sentence-level mood cue,"The birds fluttered so with joy, he thought he would paint the bodies first."
+indeed,adverbs,1,indeed,neutral_shared,neutral_shared,"He saw that while he had slept, light had indeed come."
+instantly,adverbs,1,Instantly,neutral_shared,neutral_shared,"Instantly a bird flew up and perched on the pole over the fire, from which the kettle hung."
+long,adverbs,3,long,neutral_shared,neutral_shared,The coon stayed up in the pine tree so long that the fox grew tired and sleepy.
+loosely,adverbs,1,loosely,neutral_shared,neutral_shared,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+near,adverbs,1,near,bright,sentence-level mood cue,Beautiful yellow flowers were growing near.
+now,adverbs,2,Now,neutral_shared,neutral_shared,"""Now it's done!"""
+once,adverbs,3,Once; once,neutral_shared,neutral_shared,"At this, all the animals began to talk at once."
+soon,adverbs,2,Soon,neutral_shared,neutral_shared,Soon many of the little dark songsters flew back to where the fox lay.
+still,adverbs,3,Still; still,quiet,creative cue,His head was still sore from that great thump against the apple tree.
+animal,nouns,11,animals,neutral_shared,neutral_shared,"At one time, the animals had tribes and chiefs, like men."
+apple,nouns,1,apple,neutral_shared,neutral_shared,His head was still sore from that great thump against the apple tree.
+arrow,nouns,1,arrows,neutral_shared,neutral_shared,"If their arrows brought them meat, they threw it over their shoulders and ran to the village, that the hungry women and children might eat."
+back,nouns,1,back,neutral_shared,neutral_shared,But those black stripes on the chipmunk's back show where the paw of the black bear touched him as he slipped into the tree.
+bear,nouns,5,bear,neutral_shared,neutral_shared,"Of the night animals, the voice of the bear alone was heard."
+bill,nouns,1,bills,neutral_shared,neutral_shared,"Then peck, peck, peck, went the little bills on the eyelids of the fox."
+bird,nouns,16,bird; birds,neutral_shared,neutral_shared,Some birds were singing near by.
+bit,nouns,1,bit,neutral_shared,neutral_shared,Bit by bit they carefully pecked away the pine gum.
+body,nouns,1,bodies,neutral_shared,neutral_shared,"The birds fluttered so with joy, he thought he would paint the bodies first."
+boy,nouns,3,boy,neutral_shared,neutral_shared,At last the little Indian boy grew so sick and faint for want of food that he cried aloud.
+brush,nouns,1,brush,neutral_shared,neutral_shared,"He pressed some of the sun color from them, and with the tip of his tail as a brush, he began to paint the dark little birds like the sun."
+bush,nouns,1,bush,neutral_shared,neutral_shared,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+chase,nouns,2,chase,neutral_shared,neutral_shared,The Indian hunters took to the chase.
+chief,nouns,1,chiefs,neutral_shared,neutral_shared,"At one time, the animals had tribes and chiefs, like men."
+child,nouns,3,child; children,neutral_shared,neutral_shared,"If their arrows brought them meat, they threw it over their shoulders and ran to the village, that the hungry women and children might eat."
+chipmunk,nouns,8,chipmunk,neutral_shared,neutral_shared,"The animals who wanted day all the time, and those who wanted day and night, also became quiet,—all except the chipmunk."
+color,nouns,1,color,neutral_shared,neutral_shared,"He pressed some of the sun color from them, and with the tip of his tail as a brush, he began to paint the dark little birds like the sun."
+confusion,nouns,1,confusion,neutral_shared,neutral_shared,There was great confusion.
+coon,nouns,9,coon,neutral_shared,neutral_shared,"It was some moons after the coon outwitted the fox, before they again met."
+council,nouns,3,council,neutral_shared,neutral_shared,"It was when the porcupine was chief, that a council was called."
+cuckoo,nouns,2,cuckoo,neutral_shared,neutral_shared,"The Indians called the bird ""the cuckoo."""
+dark,nouns,1,dark,neutral_shared,neutral_shared,"Out of the dark came his voice, sure and cheery, ""We will have light—and then night."
+dart,nouns,1,dart,neutral_shared,neutral_shared,"Before he could brush the wings and tails with the sun paint, each little bird had dart"
+day,nouns,8,day,neutral_shared,neutral_shared,"""Friends,"" he said, ""we have met here to settle a great question: 'Shall we have night all the time, or day?'"""
+deer,nouns,2,deer,neutral_shared,neutral_shared,They followed every track of deer or rabbit.
+egg,nouns,2,eggs,neutral_shared,neutral_shared,This bird would lay its eggs anywhere.
+eye,nouns,8,eye; eyes,neutral_shared,neutral_shared,He closed his eyes and thought he would take a short nap.
+eyelid,nouns,1,eyelids,neutral_shared,neutral_shared,"Then peck, peck, peck, went the little bills on the eyelids of the fox."
+faint,nouns,1,faint,neutral_shared,neutral_shared,At last the little Indian boy grew so sick and faint for want of food that he cried aloud.
+father,nouns,1,father,neutral_shared,neutral_shared,The lazy Indian father was angry.
+fern,nouns,1,ferns,neutral_shared,neutral_shared,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+flower,nouns,1,flowers,neutral_shared,neutral_shared,Beautiful yellow flowers were growing near.
+food,nouns,2,food,neutral_shared,neutral_shared,At last the little Indian boy grew so sick and faint for want of food that he cried aloud.
+fox,nouns,14,fox,neutral_shared,neutral_shared,"It was some moons after the coon outwitted the fox, before they again met."
+friend,nouns,1,Friends,gentle,positive word sentiment >= 0.05,"""Friends,"" he said, ""we have met here to settle a great question: 'Shall we have night all the time, or day?'"""
+game,nouns,1,game,neutral_shared,neutral_shared,"He sat by the fire with his wife and child, and waited for the hunters to bring game."
+ground,nouns,2,ground,neutral_shared,neutral_shared,"He seized the pudding stick, and struck the child to the ground."
+gum,nouns,3,gum,neutral_shared,neutral_shared,The lids of his eyes were held fast with the pine gum.
+head,nouns,1,head,neutral_shared,neutral_shared,His head was still sore from that great thump against the apple tree.
+hole,nouns,1,hole,neutral_shared,neutral_shared,The chipmunk laughed and sprang into a hole of a hollow tree near by.
+hollow,nouns,1,hollow,neutral_shared,neutral_shared,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+hunt,nouns,2,hunt,neutral_shared,neutral_shared,This man refused to go on the hunt.
+hunter,nouns,3,hunters,neutral_shared,neutral_shared,The Indian hunters took to the chase.
+joy,nouns,1,joy,bright,creative cue,"The birds fluttered so with joy, he thought he would paint the bodies first."
+kettle,nouns,3,kettle,neutral_shared,neutral_shared,"Once in a while, he would stir the water in the kettle which he kept boiling for the meat that he hoped the hunters might bring."
+kind,nouns,1,kind,gentle,creative cue,He asked if they would be so kind as to pick open his eyes.
+land,nouns,1,land,neutral_shared,neutral_shared,The land was lean and hungry.
+lay,nouns,2,lay,neutral_shared,neutral_shared,The fox lay for some time under the tree.
+lid,nouns,3,lid; lids,neutral_shared,neutral_shared,The lids of his eyes were held fast with the pine gum.
+light,nouns,2,light,bright,creative cue,At last the fox saw a streak of light.
+man,nouns,3,Man; man; men,neutral_shared,neutral_shared,"At one time, the animals had tribes and chiefs, like men."
+meat,nouns,3,meat,neutral_shared,neutral_shared,"If their arrows brought them meat, they threw it over their shoulders and ran to the village, that the hungry women and children might eat."
+moon,nouns,1,moons,neutral_shared,neutral_shared,"It was some moons after the coon outwitted the fox, before they again met."
+mouth,nouns,1,mouth,neutral_shared,neutral_shared,Then he took in his mouth some of the pitch from the pine tree.
+nap,nouns,2,nap,quiet,creative cue,He closed his eyes and thought he would take a short nap.
+needle,nouns,1,needles,neutral_shared,neutral_shared,The fox lay down on the soft pine needles and waited for the coon to come down.
+nest,nouns,3,nest,neutral_shared,neutral_shared,The bird was too lazy to build a real nest.
+night,nouns,19,night,neutral_shared,neutral_shared,"A great fire was lighted, for it was night."
+one,nouns,1,ones,neutral_shared,neutral_shared,"It was too lazy to build a real nest, that was safe and warm for its little ones."
+other,nouns,2,Others; others,neutral_shared,neutral_shared,"Others of the animals cried, ""Day, day!"
+paint,nouns,1,paint,neutral_shared,neutral_shared,"Before he could brush the wings and tails with the sun paint, each little bird had dart"
+paw,nouns,2,paw,neutral_shared,neutral_shared,He struck at the chipmunk with his paw.
+peck,nouns,3,peck,neutral_shared,neutral_shared,"Then peck, peck, peck, went the little bills on the eyelids of the fox."
+pine,nouns,7,pine,neutral_shared,neutral_shared,The coon ran to the very tiptop of the pine tree.
+pipe,nouns,1,pipe,neutral_shared,neutral_shared,All day he sat by the fire and smoked his pipe.
+pitch,nouns,2,pitch,neutral_shared,neutral_shared,Then he took in his mouth some of the pitch from the pine tree.
+place,nouns,1,place,neutral_shared,neutral_shared,"If one grew tired, another bird would take its place."
+plight,nouns,2,plight,neutral_shared,neutral_shared,"The coon laughed at the fox's plight, then ran and left him."
+pole,nouns,2,pole,neutral_shared,neutral_shared,"Instantly a bird flew up and perched on the pole over the fire, from which the kettle hung."
+porcupine,nouns,2,porcupine,neutral_shared,neutral_shared,"It was when the porcupine was chief, that a council was called."
+pudding,nouns,1,pudding,neutral_shared,neutral_shared,"He seized the pudding stick, and struck the child to the ground."
+question,nouns,1,question,neutral_shared,neutral_shared,"""Friends,"" he said, ""we have met here to settle a great question: 'Shall we have night all the time, or day?'"""
+rabbit,nouns,1,rabbit,neutral_shared,neutral_shared,They followed every track of deer or rabbit.
+ray,nouns,1,rays,neutral_shared,neutral_shared,"At the first rays of light, the bear sat up, blinked, and rubbed his eyes."
+shoulder,nouns,1,shoulders,neutral_shared,neutral_shared,"If their arrows brought them meat, they threw it over their shoulders and ran to the village, that the hungry women and children might eat."
+show,nouns,1,show,neutral_shared,neutral_shared,But those black stripes on the chipmunk's back show where the paw of the black bear touched him as he slipped into the tree.
+skin,nouns,1,skin,neutral_shared,neutral_shared,"""To-night you shall have deer meat to eat,"" he said, as he spread a soft skin by the fire, for the boy to lie on."
+song,nouns,1,song,neutral_shared,neutral_shared,But all night long the wide-awake little chipmunk kept up his song.
+songster,nouns,1,songsters,neutral_shared,neutral_shared,Soon many of the little dark songsters flew back to where the fox lay.
+spirit,nouns,1,spirit,gentle,positive word sentiment >= 0.05,His lazy spirit seemed to have gone.
+spoke,nouns,1,spoke,neutral_shared,neutral_shared,"When all the animals were seated around the fire, the porcupine spoke."
+spring,nouns,1,spring,neutral_shared,neutral_shared,That spring the Indians discovered a new bird in the woods.
+stick,nouns,2,stick; sticks,neutral_shared,neutral_shared,"He seized the pudding stick, and struck the child to the ground."
+streak,nouns,1,streak,neutral_shared,neutral_shared,At last the fox saw a streak of light.
+stripe,nouns,1,stripes,neutral_shared,neutral_shared,But those black stripes on the chipmunk's back show where the paw of the black bear touched him as he slipped into the tree.
+sun,nouns,6,sun,bright,creative cue,"The sun was shining, and the world looked very beautiful to the fox, as he opened his eyes."
+tail,nouns,2,tail; tails,neutral_shared,neutral_shared,"He pressed some of the sun color from them, and with the tip of his tail as a brush, he began to paint the dark little birds like the sun."
+thump,nouns,1,thump,neutral_shared,neutral_shared,His head was still sore from that great thump against the apple tree.
+time,nouns,4,time,neutral_shared,neutral_shared,The fox lay for some time under the tree.
+tip,nouns,1,tip,neutral_shared,neutral_shared,"He pressed some of the sun color from them, and with the tip of his tail as a brush, he began to paint the dark little birds like the sun."
+track,nouns,2,track,neutral_shared,neutral_shared,They followed every track of deer or rabbit.
+tree,nouns,8,tree,neutral_shared,neutral_shared,His head was still sore from that great thump against the apple tree.
+tribe,nouns,1,tribes,neutral_shared,neutral_shared,"At one time, the animals had tribes and chiefs, like men."
+twig,nouns,1,twigs,neutral_shared,neutral_shared,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+valley,nouns,1,valley,neutral_shared,neutral_shared,The Old Man of the North Lodge had breathed upon the valley.
+village,nouns,1,village,neutral_shared,neutral_shared,"If their arrows brought them meat, they threw it over their shoulders and ran to the village, that the hungry women and children might eat."
+voice,nouns,4,voice; voices,neutral_shared,neutral_shared,"One by one the voices grew fainter, and the shouting ceased."
+want,nouns,1,want,gentle,positive word sentiment >= 0.05,At last the little Indian boy grew so sick and faint for want of food that he cried aloud.
+water,nouns,1,water,neutral_shared,neutral_shared,"Once in a while, he would stir the water in the kettle which he kept boiling for the meat that he hoped the hunters might bring."
+while,nouns,1,while,neutral_shared,neutral_shared,"Once in a while, he would stir the water in the kettle which he kept boiling for the meat that he hoped the hunters might bring."
+wife,nouns,2,wife,neutral_shared,neutral_shared,"He sat by the fire with his wife and child, and waited for the hunters to bring game."
+wing,nouns,1,wings,neutral_shared,neutral_shared,"Before he could brush the wings and tails with the sun paint, each little bird had dart"
+woman,nouns,1,women,neutral_shared,neutral_shared,"If their arrows brought them meat, they threw it over their shoulders and ran to the village, that the hungry women and children might eat."
+wood,nouns,1,woods,neutral_shared,neutral_shared,That spring the Indians discovered a new bird in the woods.
+world,nouns,1,world,neutral_shared,neutral_shared,"The sun was shining, and the world looked very beautiful to the fox, as he opened his eyes."
+ask,verbs,2,ask; asked,gentle,neutral_shared; sentence-level mood cue,He asked if they would be so kind as to pick open his eyes.
+beat,verbs,1,beaten,neutral_shared,neutral_shared,"He knew that he and the night animals had been beaten in the council, and that the chipmunk and the animals who wanted day and night had won."
+become,verbs,2,became,quiet,neutral_shared; sentence-level mood cue,"The animals who wanted day all the time, and those who wanted day and night, also became quiet,—all except the chipmunk."
+begin,verbs,3,began,bright,neutral_shared; sentence-level mood cue,"He pressed some of the sun color from them, and with the tip of his tail as a brush, he began to paint the dark little birds like the sun."
+blink,verbs,1,blinked,neutral_shared,neutral_shared,"At the first rays of light, the bear sat up, blinked, and rubbed his eyes."
+boil,verbs,1,boiling,neutral_shared,neutral_shared,"Once in a while, he would stir the water in the kettle which he kept boiling for the meat that he hoped the hunters might bring."
+breathe,verbs,1,breathed,neutral_shared,neutral_shared,The Old Man of the North Lodge had breathed upon the valley.
+bring,verbs,5,bring; bringing; brought,bright; gentle,neutral_shared; sentence-level mood cue,He was very grateful to the little birds for bringing him light.
+brush,verbs,1,brush,neutral_shared,neutral_shared,"Before he could brush the wings and tails with the sun paint, each little bird had dart"
+build,verbs,3,build,gentle,neutral_shared; sentence-level mood cue,The bird was too lazy to build a real nest.
+call,verbs,7,called; calling,quiet,neutral_shared; sentence-level mood cue,"He called them, and told them of his plight."
+catch,verbs,1,caught,neutral_shared,neutral_shared,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+cease,verbs,1,ceased,neutral_shared,neutral_shared,"One by one the voices grew fainter, and the shouting ceased."
+chatter,verbs,1,chattered,neutral_shared,neutral_shared,"He chattered on, ""We will have light—and then night."
+close,verbs,1,closed,quiet,sentence-level mood cue,He closed his eyes and thought he would take a short nap.
+come,verbs,4,came; come,bright; quiet,neutral_shared; sentence-level mood cue,The fox lay down on the soft pine needles and waited for the coon to come down.
+discover,verbs,1,discovered,neutral_shared,neutral_shared,That spring the Indians discovered a new bird in the woods.
+dry,verbs,2,dried,neutral_shared,neutral_shared,"The pine gum, as it dried, held the lids of his eyes closer and closer shut."
+eat,verbs,2,eat,neutral_shared,neutral_shared,"If their arrows brought them meat, they threw it over their shoulders and ran to the village, that the hungry women and children might eat."
+flutter,verbs,1,fluttered,bright,creative cue,"The birds fluttered so with joy, he thought he would paint the bodies first."
+fly,verbs,5,flew,neutral_shared,neutral_shared,The birds flew off and told the other birds.
+follow,verbs,1,followed,neutral_shared,neutral_shared,They followed every track of deer or rabbit.
+give,verbs,1,give,neutral_shared,neutral_shared,"He told them to ask what they would, and he would give it to them."
+go,verbs,4,go; gone; went,neutral_shared,neutral_shared,"Then peck, peck, peck, went the little bills on the eyelids of the fox."
+grow,verbs,6,grew; growing,bright,neutral_shared; sentence-level mood cue,The coon stayed up in the pine tree so long that the fox grew tired and sleepy.
+hear,verbs,1,heard,neutral_shared,neutral_shared,"Of the night animals, the voice of the bear alone was heard."
+hold,verbs,2,held,neutral_shared,neutral_shared,The lids of his eyes were held fast with the pine gum.
+hope,verbs,1,hoped,gentle,positive word sentiment >= 0.05,"Once in a while, he would stir the water in the kettle which he kept boiling for the meat that he hoped the hunters might bring."
+hurry,verbs,1,hurrying,neutral_shared,neutral_shared,"The coon was hurrying by, when the fox saw him."
+keep,verbs,4,kept,quiet,neutral_shared; sentence-level mood cue,"The night animals kept shouting, ""Night, night!"
+know,verbs,3,knew,neutral_shared,neutral_shared,"And before the animals knew it, the sun began to rise."
+laugh,verbs,2,laughed,bright,creative cue,"The coon laughed at the fox's plight, then ran and left him."
+leave,verbs,1,left,bright,sentence-level mood cue,"The coon laughed at the fox's plight, then ran and left him."
+lie,verbs,5,lay; lie,quiet,neutral_shared; sentence-level mood cue,The fox lay down on the soft pine needles and waited for the coon to come down.
+light,verbs,1,lighted,bright,creative cue,"A great fire was lighted, for it was night."
+look,verbs,3,look; looked,bright,neutral_shared; sentence-level mood cue,"The sun was shining, and the world looked very beautiful to the fox, as he opened his eyes."
+meet,verbs,2,met,neutral_shared,neutral_shared,"It was some moons after the coon outwitted the fox, before they again met."
+open,verbs,1,opened,bright,sentence-level mood cue,"The sun was shining, and the world looked very beautiful to the fox, as he opened his eyes."
+outwit,verbs,1,outwitted,neutral_shared,neutral_shared,"It was some moons after the coon outwitted the fox, before they again met."
+paint,verbs,2,paint,bright,sentence-level mood cue,"He pressed some of the sun color from them, and with the tip of his tail as a brush, he began to paint the dark little birds like the sun."
+peck,verbs,1,pecked,gentle,sentence-level mood cue,Bit by bit they carefully pecked away the pine gum.
+perch,verbs,2,perched,neutral_shared,neutral_shared,"Instantly a bird flew up and perched on the pole over the fire, from which the kettle hung."
+pick,verbs,1,pick,gentle,sentence-level mood cue,He asked if they would be so kind as to pick open his eyes.
+press,verbs,1,pressed,bright,sentence-level mood cue,"He pressed some of the sun color from them, and with the tip of his tail as a brush, he began to paint the dark little birds like the sun."
+rear,verbs,1,rear,neutral_shared,neutral_shared,"Wherever a few sticks lay crosswise in a track, or in a little hollow of the ground, or where some twigs or dried ferns were caught loosely in a bush, there this lazy bird would lay its eggs and rear its young."
+refuse,verbs,1,refused,neutral_shared,neutral_shared,This man refused to go on the hunt.
+remain,verbs,1,remained,neutral_shared,neutral_shared,But one Indian remained in his wigwam.
+rise,verbs,1,rise,neutral_shared,neutral_shared,"And before the animals knew it, the sun began to rise."
+rub,verbs,2,rubbed,neutral_shared,neutral_shared,He ran down the tree and rubbed the pitch over the eyes of the sleeping fox.
+run,verbs,4,ran,bright,neutral_shared; sentence-level mood cue,The coon ran to the very tiptop of the pine tree.
+say,verbs,2,said,neutral_shared,neutral_shared,"""Friends,"" he said, ""we have met here to settle a great question: 'Shall we have night all the time, or day?'"""
+seat,verbs,1,seated,neutral_shared,neutral_shared,"When all the animals were seated around the fire, the porcupine spoke."
+see,verbs,4,saw,quiet,neutral_shared; sentence-level mood cue,"The coon was hurrying by, when the fox saw him."
+seem,verbs,1,seemed,neutral_shared,neutral_shared,His lazy spirit seemed to have gone.
+seize,verbs,2,seize; seized,neutral_shared,neutral_shared,"He sprang up and tried to seize the coon, but, alas!"
+settle,verbs,1,settle,neutral_shared,neutral_shared,"""Friends,"" he said, ""we have met here to settle a great question: 'Shall we have night all the time, or day?'"""
+shine,verbs,1,shining,bright,creative cue,"The sun was shining, and the world looked very beautiful to the fox, as he opened his eyes."
+shout,verbs,1,shouting,neutral_shared,neutral_shared,"The night animals kept shouting, ""Night, night!"
+sing,verbs,1,singing,neutral_shared,neutral_shared,Some birds were singing near by.
+sit,verbs,3,sat,neutral_shared,neutral_shared,"At the first rays of light, the bear sat up, blinked, and rubbed his eyes."
+sleep,verbs,2,sleeping; slept,quiet,creative cue,He ran down the tree and rubbed the pitch over the eyes of the sleeping fox.
+slip,verbs,1,slipped,neutral_shared,neutral_shared,But those black stripes on the chipmunk's back show where the paw of the black bear touched him as he slipped into the tree.
+smoke,verbs,1,smoked,neutral_shared,neutral_shared,All day he sat by the fire and smoked his pipe.
+spread,verbs,1,spread,neutral_shared,neutral_shared,"""To-night you shall have deer meat to eat,"" he said, as he spread a soft skin by the fire, for the boy to lie on."
+spring,verbs,2,sprang,bright,neutral_shared; sentence-level mood cue,"He sprang up and tried to seize the coon, but, alas!"
+start,verbs,1,started,neutral_shared,neutral_shared,So the fox started after the coon.
+stay,verbs,1,stayed,neutral_shared,neutral_shared,The coon stayed up in the pine tree so long that the fox grew tired and sleepy.
+stir,verbs,1,stir,neutral_shared,neutral_shared,"Once in a while, he would stir the water in the kettle which he kept boiling for the meat that he hoped the hunters might bring."
+strike,verbs,2,struck,neutral_shared,neutral_shared,He struck at the chipmunk with his paw.
+take,verbs,5,take; took,quiet,neutral_shared; sentence-level mood cue,He closed his eyes and thought he would take a short nap.
+talk,verbs,1,talk,neutral_shared,neutral_shared,"At this, all the animals began to talk at once."
+tell,verbs,3,told,neutral_shared,neutral_shared,"He called them, and told them of his plight."
+think,verbs,3,thought,bright; quiet,sentence-level mood cue,He closed his eyes and thought he would take a short nap.
+throw,verbs,1,threw,neutral_shared,neutral_shared,"If their arrows brought them meat, they threw it over their shoulders and ran to the village, that the hungry women and children might eat."
+tire,verbs,1,tired,neutral_shared,neutral_shared,"If one grew tired, another bird would take its place."
+touch,verbs,1,touched,neutral_shared,neutral_shared,But those black stripes on the chipmunk's back show where the paw of the black bear touched him as he slipped into the tree.
+try,verbs,1,tried,neutral_shared,neutral_shared,"He sprang up and tried to seize the coon, but, alas!"
+wait,verbs,2,waited,quiet,creative cue,The fox lay down on the soft pine needles and waited for the coon to come down.
+want,verbs,4,wanted,gentle,positive word sentiment >= 0.05,"The animals who wanted day all the time, and those who wanted day and night, also became quiet,—all except the chipmunk."
+watch,verbs,1,watched,quiet,sentence-level mood cue,"The coon watched, until he saw that the fox was sound asleep."
+win,verbs,1,won,bright,positive word sentiment >= 0.5,"He knew that he and the night animals had been beaten in the council, and that the chipmunk and the animals who wanted day and night had won."
