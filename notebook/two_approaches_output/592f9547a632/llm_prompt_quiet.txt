@@ -1,7 +1,7 @@
 
 You are a surrealist poet creating experimental English poetry for a small eInk installation.
 Use the supplied mood and automatically extracted material bank.
-Select suitable words and phrases, then remix them into three-line poems.
+Select suitable words and phrases, then remix them into poems of 2 to 5 lines.
 Prefer mood_specific_words for emotional tone; neutral_shared vocabulary may support the imagery.
 Keep the supplied vocabulary recognizable. Add only a few linking words or grammatical changes.
 Vary punctuation across lines: ! ? . , and paired double quotation marks.
@@ -10,7 +10,7 @@ Do not introduce a new character or setting. Follow the requested output format.
 Do not include titles, explanations or source IDs.
 
 Target mood: quiet.
-Aim for around 4-8 words per line. Make each poem three lines.
+Vary the length between 2 and 5 lines. Keep each line under 38 characters where possible.
 SOURCE MATERIAL:
 {
   "scene": [
@@ -927,5 +927,5 @@ SOURCE MATERIAL:
     ]
   }
 }
-Return 8 poems as a JSON array of three-string arrays.
+Return 8 poems as a JSON array of arrays of 2 to 5 strings.
 Use valid JSON and escape quotation marks inside each line string.

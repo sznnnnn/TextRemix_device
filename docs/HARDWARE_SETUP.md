@@ -1,13 +1,13 @@
 # Weather Poetry · AHT20 与 ThinkInk
 
-**AHT20 测温湿度 → Feather 经 USB 把读数给本地 Jupyter Notebook → Notebook 生成三行诗 → Processing 排版 → 按 S 把一张四色画面发回 Feather → 墨水屏刷新。**
+**AHT20 测温湿度 → Feather 经 USB 把读数给本地 Jupyter Notebook → Notebook 生成 2–5 行诗 → Processing 排版 → 按 S 把一张四色画面发回 Feather → 墨水屏刷新。**
 
 解压后一起保留三个文件夹。打开 Arduino 草图和 Processing 草图时，也保留各自的同名目录及其内容。
 
 | 打开的文件 | 用途 |
 |---|---|
 | `arduino/WeatherPoetry_ThinkInk/WeatherPoetry_ThinkInk.ino` | Feather 固件，读取 AHT20、测试墨水屏和接收画面 |
-| `notebook/Weather_Poetry_Two_Approaches.ipynb` | 准备语料、按温度生成三行诗 |
+| `notebook/Weather_Poetry_Two_Approaches.ipynb` | 准备语料、设定室温基准并按温度随机重组诗句 |
 | `processing/WeatherVersions/WeatherVersions.pde` | 自动读取诗和温湿度，预览、导出并发送画面 |
 | `processing/WeatherVersions/data/bridge-config.json` | 两个电脑程序共用的串口设置 |
 
@@ -79,16 +79,17 @@ py -3 -m venv .venv-win
 ## 4. 采一笔温湿度，把诗送上屏
 
 1. 在 **Processing 4（Java Mode）** 打开包内的 `WeatherVersions.pde`，点 **Run**。
-2. 回到 Notebook 找 **AHT20 采集（实测温湿度）**。把这一格最后一行改成下面的样子，按 **Shift + Enter**。每运行一次采一笔，Notebook 会打印温度、湿度和三行诗，并写入 `live_poem.json`。
+2. 在 Notebook 中找到 **设定室温基准 T₀**。让传感器在展示地点达到稳定室温后，取消 `room_baseline_c = calibrate_room_temperature()` 的注释并运行这一格。程序取 5 笔读数的中位数。
+3. 在 **AHT20 采集（实测温湿度）** 单独运行下面这行。每次采一笔，Notebook 会生成一首 2–5 行的诗，并写入 `live_poem.json`。
 
    ~~~python
-   sample = capture_poem(seed=8)
+   sample = capture_poem()
    ~~~
 
-3. 等 Processing 窗口底部显示 **Notebook sensor sample | AHT20 / bright**（也可能是 `quiet` 或 `gentle`），电脑预览会逐字显示这三行。点一下 Processing 窗口让它获得焦点，按 **S**。它把完整排版保存为 `exports/` 下的 384×180 PNG，并把这一帧送到墨水屏。
-4. 看到 **ThinkInk OK** 后，确认屏上已出现整张画面。等刷新完成后，再运行采集格选下一首。`V` 换版式，`1–4` 换天气图案，`F` 换字体。想把新的版式刷到屏上时，再按一次 **S**。
+4. Processing 窗口底部显示 **Notebook sensor sample | AHT20** 后，默认的 **POEM SHEET** 会逐字显示诗句。点一下预览窗口并按 **S**，程序会保存一张 384×180 PNG 并发到墨水屏。
+5. 看到 **ThinkInk OK** 后，检查墨水屏的画面。按空格可用同一笔温湿度重组一首。`V` 换版式，`1–4` 临时比较天气图案，`F` 换字体。
 
-低于 10°C 选 `quiet`，10°C 至低于 20°C 选 `gentle`，20°C 起选 `bright`。同一温度档想换一首时，把 `seed=8` 改为 `seed=9` 再跑采集格。湿度随样本显示，天气图案由 `1–4` 选择。
+实测温度低于 T₀ + 1°C 时选 `quiet`，从 T₀ + 1°C 到低于 T₀ + 2°C 时选 `gentle`，达到 T₀ + 2°C 时选 `bright`。天气点阵随温湿度自动切换。换场地后重新设定 T₀。
 
 ## 卡在哪一步就查哪一项
 

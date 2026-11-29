@@ -2,9 +2,103 @@
   "method": "rules",
   "mood": "gentle",
   "lines": [
-    "The little want",
-    "can carefully build",
-    "beneath the safe flower."
+    "was very grateful to the little birds",
+    "his tail",
+    "it was",
+    "the fire called them",
+    "came his voice"
+  ],
+  "materials": [
+    {
+      "text": "was very grateful to the little birds",
+      "origin": "source_cut_up",
+      "pieces": [
+        "was very grateful to the little birds"
+      ],
+      "sources": [
+        {
+          "line": 12,
+          "sentence": "He was very grateful to the little birds for bringing him light."
+        }
+      ],
+      "motifs": [
+        "birds"
+      ],
+      "moods": [
+        "gentle"
+      ]
+    },
+    {
+      "text": "his tail",
+      "origin": "source_cut_up",
+      "pieces": [
+        "his tail"
+      ],
+      "sources": [
+        {
+          "line": 14,
+          "sentence": "He pressed some of the sun color from them, and with the tip of his tail as a brush, he began to paint the dark little birds like the sun."
+        }
+      ],
+      "motifs": [
+        "tail"
+      ],
+      "moods": []
+    },
+    {
+      "text": "it was",
+      "origin": "source_cut_up",
+      "pieces": [
+        "It was"
+      ],
+      "sources": [
+        {
+          "line": 16,
+          "sentence": "It was when the porcupine was chief, that a council was called."
+        }
+      ],
+      "motifs": [],
+      "moods": []
+    },
+    {
+      "text": "the fire called them",
+      "origin": "action_transfer",
+      "pieces": [
+        "the fire",
+        "called them"
+      ],
+      "sources": [
+        {
+          "line": 31,
+          "sentence": "He sat by the fire with his wife and child, and waited for the hunters to bring game."
+        },
+        {
+          "line": 9,
+          "sentence": "He called them, and told them of his plight."
+        }
+      ],
+      "motifs": [
+        "fire"
+      ],
+      "moods": []
+    },
+    {
+      "text": "came his voice",
+      "origin": "source_cut_up",
+      "pieces": [
+        "came his voice"
+      ],
+      "sources": [
+        {
+          "line": 23,
+          "sentence": "Out of the dark came his voice, sure and cheery, \"We will have light—and then night."
+        }
+      ],
+      "motifs": [
+        "voice"
+      ],
+      "moods": []
+    }
   ],
   "message": ""
 }

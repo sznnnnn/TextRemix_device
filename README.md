@@ -2,29 +2,31 @@
 
 A Text Remix group project that turns temperature readings into playful, source-based English poems. A Jupyter notebook prepares and remixes the text; Processing gives the poem a typewriter presentation; an Adafruit four-colour eInk screen displays the finished static frame.
 
-This repository contains the **29 November 2026 demo package** (`v2 261129`). Its main hardware route is **AHT20 → Feather RP2040 ThinkINK → four-colour eInk**.
+The main hardware route is **AHT20 → Feather RP2040 ThinkINK → four-colour eInk**. The default Processing layout is **POEM SHEET**.
 
 ## Workflow
 
 ```text
 Source text → clean and split lines → sentiment analysis
-            → extract and group words / fragments
-            → rule-based remix OR prepared LLM remix
-Temperature → select mood → poem → Processing → static eInk frame
+            → group source-linked phrases and actions
+Temperature relative to T₀ → select mood → remix a poem
+Temperature and humidity → select weather dots
+Poem and weather dots → Processing → static eInk frame
 ```
 
 The creative focus is the remix: keeping traces of the original text while making new combinations. The notebook offers two approaches:
 
-- **Rules:** select vocabulary from the analysed source and combine it with sentence patterns.
-- **LLM:** prepare mood-specific prompts and store generated poems for later selection.
+- **Rules** recombine phrases from the analysed source and retain their original line numbers.
+- **LLM** uses mood-specific prompts to prepare a bank of poems for later selection.
 
-The included corpus is from Mabel Powers’ [Stories the Iroquois Tell Their Children](https://www.gutenberg.org/ebooks/22096). Replace `text` in the notebook to explore another source. This package produces three-line poems; it does **not** enforce a 5–7–5 syllable pattern.
+Each remix uses 2–5 lines. Change `text` in the notebook to explore another corpus. The example corpus comes from Mabel Powers’ *Stories the Iroquois Tell Their Children*. [Project Gutenberg](https://www.gutenberg.org/ebooks/22096)
 
 ## Files
 
 | Path | Purpose |
 | --- | --- |
 | `notebook/Weather_Poetry_Two_Approaches.ipynb` | Source analysis, two remix approaches and sensor sampling |
+| `notebook/weather_remix.py` | Room-relative temperature profile and source-linked phrase remix |
 | `notebook/requirements.txt` | Python dependencies |
 | `notebook/two_approaches_output/` | Example analysis tables, vocabulary, prompts and poem data |
 | `processing/WeatherVersions/WeatherVersions.pde` | Typography, typewriter animation and frame export |
@@ -54,25 +56,24 @@ Run the notebook on your own computer before using the Processing bridge: it cre
 2. Test `T` (temperature/humidity JSON) and `D` (display test) in Serial Monitor at **115200 baud**, then close Serial Monitor.
 3. Set `serial_port` in `processing/WeatherVersions/data/bridge-config.json` to your board’s port.
 4. Run the notebook, then open `processing/WeatherVersions/WeatherVersions.pde` in **Processing 4, Java Mode**.
-5. In the notebook’s AHT20 sampling section, run `sample = capture_poem(seed=8)`. Processing reads the resulting `live_poem.json`.
-6. Click the Processing window and press **S** to export and transmit a finished frame. Wait for the refresh to finish before sampling or sending again.
+5. Let the sensor settle at the display location. In the notebook’s room baseline cell, run `room_baseline_c = calibrate_room_temperature()`. It saves the median of five readings as T₀.
+6. Run `sample = capture_poem()` in the AHT20 sampling section to pick a poem with a random line count and write the sample to `live_poem.json`. Processing reads it automatically.
+7. Click the Processing window and press **S** to export and transmit a finished frame. Wait for the refresh to finish before sampling or sending again.
 
-Processing controls include **V** for layout, **1–4** for weather graphics and **F** for fonts. Optional font sources are listed in [FONT-SOURCES.md](processing/WeatherVersions/data/fonts/FONT-SOURCES.md); system fonts serve as fallbacks.
+In Processing, **Space** remixes the poem with the current sensor reading. **V** changes layouts, **1–4** temporarily compares weather graphics and **F** switches fonts. System fonts serve as fallbacks. [Optional font sources](processing/WeatherVersions/data/fonts/FONT-SOURCES.md)
 
-The bridge and firmware use **384 × 180**, with white, black, red and yellow. Typewriter and weather animations are computer previews; eInk receives the complete static image. Weather graphics are selected manually, rather than inferred from temperature and humidity.
+POEM SHEET sets the poem inside the weather dots with a staggered second line when space permits. A red underline marks an action moved from another part of the source. Short poems can show the corresponding source line below the poem. The eInk display receives the complete **384 × 180** frame in white, black, red and yellow.
 
-## Temperature in this package
+## Temperature and weather
 
 | Reading | Remix mood |
 | --- | --- |
-| Below 10°C | `quiet` |
-| 10°C to below 20°C | `gentle` |
-| 20°C and above | `bright` |
+| Below T₀ + 1°C | `quiet` |
+| From T₀ + 1°C up to T₀ + 2°C | `gentle` |
+| T₀ + 2°C and above | `bright` |
 
-Temperature selects the material’s mood and affects the presentation speed. Changing the seed creates another combination within the selected mood. Humidity is included in the sensor sample.
-
-These are the settings in the supplied package. The newer proposal for indoor demonstrations—room baseline +1°C / +2°C—and the separate source-linked 5–7–5 notebook are **not integrated into this snapshot**.
+Temperature selects the material’s mood and affects the typewriter speed. Humidity below 60% selects clear weather. Humidity from 60% up to 75% selects cloud. At 75% or above, temperatures at or below T₀ − 1°C select snow and warmer readings select rain.
 
 ## Status
 
-The repository is a cleaned copy of the supplied demo package. Software/data checks during import do not establish that the physical device works; follow the hardware test steps with the actual board and screen. Example exports and analysis outputs are included for reference.
+The example analyses and exports document the demo. Follow the hardware setup to test a board and display on your own machine.
