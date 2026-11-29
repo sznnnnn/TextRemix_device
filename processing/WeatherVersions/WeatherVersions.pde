@@ -1,6 +1,7 @@
 // Weather Poetry — Notebook-connected local Processing display.
 // Visual prototype: demo remix material, NOT a completed corpus analysis.
-// Keys 1–4 weather, SPACE remix, A motion, S export and send, UP/DOWN temperature.
+// Weather follows new measurements. Keys 1–4 preview other weather patterns.
+// SPACE remixes, A toggles motion, S exports and sends, UP/DOWN simulate temperature.
 // ThinkInk receives one complete 384x180 frame when S is pressed.
 PGraphics paper;
 PFont body, small, mono, ui;
@@ -9,8 +10,9 @@ String[] fontNames = {"Georgia", "Baskerville-Italic", "Futura-Medium", "America
 String[] fontFiles = {"", "", "", "", "fonts/bohemian_typewriter/Bohemian Typewriter.ttf", "fonts/oceanside_typewriter/Oceanside Typewriter.ttf", "fonts/usis_1949/USIS 1949.ttf"};
 String[] fontLabels = {"01  GEORGIA / BOOK", "02  BASKERVILLE ITALIC / LYRICAL", "03  FUTURA / GEOMETRIC", "04  AMERICAN TYPEWRITER / REMIX", "05  BOHEMIAN TYPEWRITER", "06  OCEANSIDE TYPEWRITER", "07  USIS 1949"};
 int fontChoice = 4;
-int visualVersion=0, mood=1;
-String[] versionNames={"DOT WEATHER", "COLOUR & MOOD", "WORD WEATHER"};
+final int POEM_SHEET = 3;
+int visualVersion=POEM_SHEET, mood=1;
+String[] versionNames={"DOT WEATHER", "COLOUR & MOOD", "WORD WEATHER", "POEM SHEET"};
 String[] moodNames={"QUIET", "GENTLE", "BRIGHT"};
 boolean comparisonBatch=false;
 float stoppedPhase=0;
@@ -27,7 +29,7 @@ String[][] moodEnd={
 };
 boolean fontBatch = false;
 int weather = 1, edition = 0;
-float temperature = 12, humidity = 65;
+float roomBaselineC = 20, temperature = 21.5, humidity = 65;
 boolean motion = true;
 boolean batch = false;
 int[] ink = {#FFFFFF, #000000, #CC2222, #E6B800};
@@ -49,13 +51,22 @@ String[][] ending = {
  {"and every word grows still.", "a dream beneath the white.", "where little footsteps fade."}
 };
 String[] poem = {"", "", ""};
-// Editable creative ranges, in Celsius. These are not weather predictions.
-float coldBoundary=10, warmBoundary=20;
+final int MIN_POEM_LINES = 2, MAX_POEM_LINES = 5;
+boolean liveHasBaseline = false;
+float liveTypingRate = Float.NaN;
 float typedCharacters=0;
 int lastTypingTick=0;
 boolean fullPoemForExport=false, typingTest=false;
-int temperatureGroup(float c) { return c<coldBoundary?0:(c<warmBoundary?1:2); }
-float charactersPerSecond(float c) { return map(constrain(c,0,30),0,30,3,20); }
+int temperatureGroup(float c) { return c < roomBaselineC + 1 ? 0 : (c < roomBaselineC + 2 ? 1 : 2); }
+int weatherFromReadings(float temperatureC, float humidityRH, float snowThresholdC) {
+  if (humidityRH < 60) return 0;  // CLEAR
+  if (humidityRH < 75) return 1;  // CLOUD
+  return temperatureC <= snowThresholdC ? 3 : 2;  // SNOW or RAIN
+}
+float charactersPerSecond(float c) {
+  if (aht20Active && Float.isFinite(liveTypingRate)) return liveTypingRate;
+  return 6 + 14 * constrain(c - roomBaselineC - 1, 0, 1);
+}
 int poemCharacterCount() { return join(poem,"\n").length(); }
 void restartTyping() { typedCharacters=0;lastTypingTick=millis(); }
 void advanceTyping(float seconds) {
@@ -108,7 +119,13 @@ void drawBlinkingLine(String full,String visible,float left,float baseline,int f
     paper.text(visible.substring(i,i+1),left+paper.textWidth(full.substring(0,i)),baseline);
   }
 }
-void drawTypedLines(int foreground,float fontSize,float baseline,float leading) {
+float poemLineSpacing(float preferred, float baselineSpan) {
+  return min(preferred, baselineSpan / max(1, poem.length - 1));
+}
+void drawTypedLines(int foreground,float fontSize,float center,float leading,float baselineSpan) {
+  float step = poemLineSpacing(leading, baselineSpan);
+  float baseline = center - step * (poem.length - 1) / 2;
+  fontSize = min(fontSize, step * .83);
   paper.textFont(body);paper.textSize(fontSize);
   float longest=0;for(String line:poem) longest=max(longest,paper.textWidth(line));
   if(longest>328) paper.textSize(fontSize*328/longest);
@@ -116,14 +133,14 @@ void drawTypedLines(int foreground,float fontSize,float baseline,float leading) 
   for(int i=0;i<poem.length;i++) {
     // Use FULL line width as the anchor: existing letters never slide as new ones arrive.
     float left=(384-paper.textWidth(poem[i]))/2;
-    drawBlinkingLine(poem[i],typedLine(i),left,baseline+i*leading,foreground);
-    if(cursorRow()==i) drawTypingCursor(left+paper.textWidth(typedLine(i)),baseline+i*leading,foreground);
+    drawBlinkingLine(poem[i],typedLine(i),left,baseline+i*step,foreground);
+    if(cursorRow()==i) drawTypingCursor(left+paper.textWidth(typedLine(i)),baseline+i*step,foreground);
   }
 }
 
 void settings() { size(1152, 640); pixelDensity(1); noSmooth(); }
 void setup() {
-  surface.setTitle("Weather Poetry | V version · 1–4 weather · F font · R replay · S save/send to ThinkInk");
+  surface.setTitle("Weather Poetry | V version · 1–4 compare weather · F font · R replay · S send and replay");
   paper = createGraphics(384, 180, JAVA2D);
   paper.noSmooth();
   poemFonts = new PFont[fontNames.length];
@@ -146,24 +163,27 @@ void setup() {
   comparisonBatch=args!=null && args.length>0 && args[0].equals("--comparisons");
   typingTest=args!=null && args.length>0 && args[0].equals("--typewriter-test");
   fullPoemForExport=batch||fontBatch||comparisonBatch;
+  if (fullPoemForExport) visualVersion = 0;
   mood=temperatureGroup(temperature);
   initializeBridge();
+  weather = weatherFromReadings(temperature, humidity, roomBaselineC - 1);
   remix();
 }
 void draw() {
+  if(typingTest) { testTypewriter();exit();return; }
+  if(bridgeTest) { testBridge();exit();return; }
   refreshAht20();
   pollBridge();
   int now=millis();advanceTyping((now-lastTypingTick)/1000.0);lastTypingTick=now;
-  if(typingTest) { testTypewriter();exit();return; }
-  if(bridgeTest) { testBridge();exit();return; }
   background(234, 232, 225);
   float phase = motion ? millis() / 1000.0 : stoppedPhase;
   renderPaper(phase);
   image(paper, 0, 0, 1152, 540);
   fill(25); textFont(ui); textAlign(LEFT, TOP);
   textSize(12);
-  text("V version: " + versionNames[visualVersion] + "     TEMP GROUP: " + moodNames[mood] + "     1-4 weather     G method     SPACE remix     B reload     A motion     F font     S save/send",24,561);
-  text((aht20Active ? "AHT20 SAMPLE  /  " : "SIMULATED WEATHER  /  ") + nf(temperature, 0, 1) + " C   |   " + nf(humidity, 0, 1) + "% RH   |   " + nf(charactersPerSecond(temperature), 0, 1) + " chars/sec", 24, 591);
+  text("V version: " + versionNames[visualVersion] + "     TEMP GROUP: " + moodNames[mood] + "     1-4 compare     G method     SPACE remix     B reload     A motion     F font     R replay     S send/replay",24,561);
+  String reference = !aht20Active || liveHasBaseline ? "   |   T0 " + nf(roomBaselineC, 0, 1) + " C" : "";
+  text((aht20Active ? "AHT20 SAMPLE  /  " : "SIMULATED WEATHER  /  ") + nf(temperature, 0, 1) + " C" + reference + "   |   " + nf(humidity, 0, 1) + "% RH   |   " + weatherNames[weather] + "   |   " + nf(charactersPerSecond(temperature), 0, 1) + " chars/sec", 24, 591);
   textSize(12);text((aht20Active ? aht20Status : bridgeStatus) + einkStatus,24,619);
   if(comparisonBatch) { exportComparisons(); exit(); }
   if (fontBatch) { exportFontComparison(); exit(); }
@@ -173,6 +193,7 @@ void draw() {
   }
 }
 void renderPaper(float phase) {
+  if(visualVersion==POEM_SHEET) { renderPoemSheet(); return; }
   if(visualVersion==1) { renderColour(phase); return; }
   if(visualVersion==2) { renderWords(phase); return; }
   renderDots(phase);
@@ -185,12 +206,75 @@ void renderDots(float phase) {
   paper.text(weatherNames[weather] + " / " + nf(temperature,0,1) + "C / " + int(humidity) + "%", 370, 9);
   randomSeed(48); // Stable layout: no random flicker between frames.
   drawWeather(phase);
-  // Clear reading zone: weather never covers the three poem lines.
-  paper.noStroke(); paper.fill(ink[0]); paper.rect(24, 61, 336, 83);
-  drawTypedLines(ink[1],19,82,26);
+  // Leave a clear reading zone for up to five lines.
+  paper.noStroke(); paper.fill(ink[0]); paper.rect(24, 54, 336, 98);
+  drawTypedLines(ink[1],19,108,26,73);
   paper.textFont(small); paper.textAlign(LEFT, BASELINE); paper.fill(ink[1]);
   // Source-title footer removed at the user's request.
   paper.textAlign(RIGHT, BASELINE); paper.text("REMIX " + nf(edition+1, 2), 370, 170);
+  paper.endDraw();
+  quantize();
+}
+void renderPoemSheet() {
+  paper.beginDraw();
+  paper.background(ink[0]);
+  drawWeather(0);
+  paper.noStroke();
+  paper.fill(ink[0]);
+  paper.rect(23, 48, 338, 104);
+
+  paper.textFont(mono);
+  paper.textSize(10);
+  paper.textAlign(RIGHT, TOP);
+  paper.fill(ink[1]);
+  paper.text(weatherNames[weather] + " · " + nf(humidity, 0, 1) + "% RH", 365, 8);
+
+  boolean compact = poem.length > 3;
+  float size = compact ? 14 : 17;
+  float step = compact ? 20 : 25;
+  float margin = 44;
+  float width = paper.width - 2 * margin;
+  paper.textFont(body);
+  paper.textSize(size);
+  float longest = 0;
+  for (String line : poem) longest = max(longest, paper.textWidth(line));
+  if (longest > width) paper.textSize(size * width / longest);
+
+  float secondIndent = poem.length > 2 && paper.textWidth(poem[1]) <= width - 20 ? 20 : 0;
+  float blockWidth = 0;
+  for (int row = 0; row < poem.length; row++) {
+    float indent = row == 1 ? secondIndent : 0;
+    blockWidth = max(blockWidth, indent + paper.textWidth(poem[row]));
+  }
+  // Measure complete lines so the block stays in place throughout typing.
+  float left = constrain((paper.width - blockWidth) / 2, margin, 72);
+  paper.textAlign(LEFT, BASELINE);
+  boolean showCitation = false;
+  for (int row = 0; row < poem.length; row++) {
+    String full = poem[row], visible = typedLine(row);
+    float x = left + (row == 1 ? secondIndent : 0);
+    float baseline = (compact ? 65 : 70) + row * step;
+    if (!compact && row == poem.length - 1) baseline += 5;
+    paper.fill(ink[1]);
+    paper.text(visible, x, baseline);
+    if (cursorRow() == row) drawTypingCursor(x + paper.textWidth(visible), baseline, ink[1]);
+    if (borrowedAction != null && borrowedAction.row == row && visible.length() == full.length()) {
+      float start = paper.textWidth(full.substring(0, borrowedAction.start));
+      paper.fill(ink[2]);
+      paper.rect(x + start, baseline + 2, paper.textWidth(full) - start, 2);
+      showCitation = !compact && borrowedAction.sourceLine > 0;
+    }
+  }
+  if (showCitation) {
+    String citation = "SOURCE " + borrowedAction.sourceLine + "  \"" + borrowedAction.excerpt + "\"";
+    paper.textFont(mono);
+    paper.textSize(10);
+    float citationWidth = paper.textWidth(citation);
+    float available = paper.width - margin - left;
+    if (citationWidth > available) paper.textSize(10 * available / citationWidth);
+    paper.fill(ink[1]);
+    paper.text(citation, left, 170);
+  }
   paper.endDraw();
   quantize();
 }
@@ -259,24 +343,26 @@ void drawWeather(float t) {
 }
 
 void remix() {
-  if (aht20Active) return;
   if(bridgeReady && !fullPoemForExport && !typingTest) { requestBridgePoem(); return; }
+  if (aht20Active) {
+    setRemixStatus("Run All in Notebook to load the source phrases, then press B.");
+    return;
+  }
   randomSeed(2026+edition*79+mood*19);
-  poem[0]=moodOpen[mood][int(random(3))];
-  poem[1]=middle[int(random(3))];
-  poem[2]=moodEnd[mood][int(random(3))];
-  restartTyping();
+  setPoem(moodOpen[mood][int(random(3))], middle[int(random(3))], moodEnd[mood][int(random(3))]);
 }
 // Update the simulated temperature and humidity without changing the weather pattern.
 void setEnvironment(float tempC,float relativeHumidity) {
   temperature=constrain(tempC,-30,50); humidity=constrain(relativeHumidity,0,100);
+  weather = weatherFromReadings(temperature, humidity, roomBaselineC - 1);
   int nextMood=temperatureGroup(temperature);
   if(nextMood!=mood) {mood=nextMood;edition=0;remix();}
   // Within the current group, keep the poem and typing progress; only speed changes.
 }
 // Incoming poem: use group's Python output without changing visual code.
-void setPoem(String first,String second,String third) {
-  poem=new String[]{first,second,third};
+void setPoem(String... lines) {
+  poem = lines;
+  borrowedAction = null;
   restartTyping();
 }
 String exportFrame() {
@@ -296,6 +382,7 @@ String exportFrame() {
   info.setInt("emotionScore",mood==0?20:(mood==1?50:80));
   info.setFloat("typingCharsPerSecond",charactersPerSecond(temperature));
   info.setBoolean("simulated", !aht20Active); info.setFloat("temperatureC",temperature);
+  if (!aht20Active || liveHasBaseline) info.setFloat("baselineC", roomBaselineC);
   info.setFloat("humidityRH",humidity); info.setInt("width",384); info.setInt("height",180);
   JSONArray lines=new JSONArray(); for(String line:poem) lines.append(line);
   info.setJSONArray("poem",lines); saveJSONObject(info,name+".json");
@@ -303,15 +390,18 @@ String exportFrame() {
   return imagePath;
 }
 void keyPressed() {
-  if (aht20Active && (key == CODED || " gG".indexOf(key) >= 0)) return;
-  if(key>='1' && key<='4') weather=key-'1'; // Preserve poem for weather comparisons.
+  if (aht20Active && (key == CODED || key == 'g' || key == 'G')) return;
+  if(key>='1' && key<='4') weather=key-'1'; // Compare until the next sensor or simulated reading.
   if(key==' ') { edition++; remix(); }
   if(key=='a'||key=='A') { if(motion) stoppedPhase=millis()/1000.0; motion=!motion; }
-  if(key=='v'||key=='V') visualVersion=(visualVersion+1)%3;
+  if(key=='v'||key=='V') visualVersion=(visualVersion+1)%versionNames.length;
   if(key=='r'||key=='R') restartTyping();
   if(key=='b'||key=='B') {reloadBridge(true);if(bridgeReady && !aht20Active) requestBridgePoem();}
   if(key=='g'||key=='G') {bridgeMethod=bridgeMethod.equals("rules")?"llm_bank":"rules";if(bridgeReady) requestBridgePoem();}
-  if ((key=='s' || key=='S') && !einkSending) sendEpaperFrame(exportFrame());
+  if ((key=='s' || key=='S') && !einkSending) {
+    sendEpaperFrame(exportFrame());
+    restartTyping();
+  }
   if(key=='f'||key=='F') { fontChoice=(fontChoice+1)%poemFonts.length; body=poemFonts[fontChoice]; }
   if(keyCode==UP) setEnvironment(temperature+1,humidity);
   if(keyCode==DOWN) setEnvironment(temperature-1,humidity);
@@ -361,7 +451,7 @@ void caption(int foreground) {
   paper.textAlign(RIGHT,BASELINE);paper.text("ED. "+nf(edition+1,2),372,171);
 }
 void centralPoem(int foreground, boolean poster) {
-  drawTypedLines(foreground,poster?20:19,81,27);
+  drawTypedLines(foreground,poster?20:19,108,27,70);
 }
 void renderColour(float t) {
   paper.beginDraw();paper.noStroke();
@@ -374,8 +464,8 @@ void renderColour(float t) {
   else if(mood==1) {paper.fill(ink[0]);paper.rect(12,32,360,116);}
   else {paper.rect(0,29,384,31);paper.rect(0,145,384,13);}
   posterWeather(t,mood==0?ink[0]:ink[1]);
-  if(mood==1) {paper.fill(ink[0]);paper.rect(19,57,346,85);}
-  if(mood==2) {paper.fill(ink[3]);paper.rect(13,62,358,78);}
+  if(mood==1) {paper.fill(ink[0]);paper.rect(19,53,346,97);}
+  if(mood==2) {paper.fill(ink[3]);paper.rect(13,53,358,97);}
   caption(mood==0?ink[0]:ink[1]);
   centralPoem(fg,true);
   paper.endDraw();quantize();
@@ -399,11 +489,13 @@ void posterWeather(float t,int pigment) {
 void renderWords(float t) {
   paper.beginDraw();paper.background(ink[0]);paper.noStroke();caption(ink[1]);
   // Every atmospheric fragment comes from the current remix, rather than new decoration.
-  String[] current=splitTokens(typedLine(0)+" "+typedLine(1)+" "+typedLine(2)," .,!?;:");
+  String[] visibleLines = new String[poem.length];
+  for (int row = 0; row < poem.length; row++) visibleLines[row] = typedLine(row);
+  String[] current=splitTokens(join(visibleLines, " ")," .,!?;:");
   paper.textFont(mono);paper.textAlign(CENTER,BASELINE);
   for(int i=0;i<16 && current.length>0;i++) {
     String word=current[i%current.length];
-    float x=18+(i%8)*48, y=i<8?37:146;
+    float x=18+(i%8)*48, y=i<8?37:154;
     if(weather==0) {x=20+(i%8)*48; y+=(i%3)*3;}
     if(weather==1) {x=192+(x-192)*.78+sin(t*.15)*1.5; y+=(i%2)*6;}
     if(weather==2) {y+=(i%4)*4+sin(t*.3+i)*1.5;}
@@ -411,38 +503,42 @@ void renderWords(float t) {
     paper.fill(i%5==0?(mood==2?ink[2]:ink[3]):ink[1]);
     paper.text(word,x,y);
   }
-  // Three intact reading lines. Individual words respond subtly to the weather.
-  for(int row=0;row<3;row++) {
+  // Individual words respond subtly to the weather.
+  float step = poemLineSpacing(27, 67);
+  float firstBaseline = 104 - step * (poem.length - 1) / 2;
+  for(int row=0;row<poem.length;row++) {
     String[] words=split(poem[row],' ');
-    paper.textFont(body);float fs=18;paper.textSize(fs);
+    paper.textFont(body);float fs=min(18, step*.83);paper.textSize(fs);
     float gap=weather==0?7:(weather==1?3:5);
     float total=0;for(String word:words) total+=paper.textWidth(word);
     total+=gap*(words.length-1);
-    if(total>330) {fs*=320/total;paper.textSize(fs);}
+    if(total>330) {float scale=320/total;paper.textSize(fs*scale);gap*=scale;}
     total=0;for(String word:words) total+=paper.textWidth(word);
     total+=gap*(words.length-1);
     float x=(384-total)/2;
     boolean cursorDrawn=false;
+    int prior=0;
     for(int j=0;j<words.length;j++) {
       float offset=0;
       if(weather==0) offset=sin(t*.2+j*.8)*.4;
       if(weather==1) offset=sin(t*.15+row)*.5;
-      if(weather==2) offset=j*1.5+sin(t*.3+j)*.6;
+      if(weather==2) offset=min(5,j*1.5)+sin(t*.3+j)*.6;
       if(weather==3) offset=sin(j*1.7+row)*2+sin(t*.12+j)*.4;
       paper.textAlign(LEFT,BASELINE);paper.fill(j==words.length-1?(mood==2?ink[2]:ink[1]):ink[1]);
-      int prior=0;for(int k=0;k<j;k++) prior+=words[k].length()+1;
-      int visible=constrain(typedLine(row).length()-prior,0,words[j].length());
+      int shown=visibleLines[row].length();
+      int visible=constrain(shown-prior,0,words[j].length());
       int baseInk=j==words.length-1?(mood==2?ink[2]:ink[1]):ink[1];
       if(isBlinkingVerb(words[j]) && visible==words[j].length() && !verbInkVisible())
         paper.fill(verbAccent(baseInk));
       else paper.fill(baseInk);
-      paper.text(words[j].substring(0,visible),x,77+row*27+offset);
-      int shown=typedLine(row).length();
+      float baseline = firstBaseline + row * step + offset;
+      paper.text(words[j].substring(0,visible),x,baseline);
       if(!cursorDrawn && cursorRow()==row && shown>=prior && shown<=prior+words[j].length()) {
-        drawTypingCursor(x+paper.textWidth(words[j].substring(0,visible)),77+row*27+offset,ink[1]);
+        drawTypingCursor(x+paper.textWidth(words[j].substring(0,visible)),baseline,ink[1]);
         cursorDrawn=true;
       }
       x+=paper.textWidth(words[j])+gap;
+      prior+=words[j].length()+1;
     }
   }
   paper.endDraw();quantize();
@@ -485,20 +581,20 @@ void requireTyping(boolean condition,String message) {
   if(!condition) throw new RuntimeException(message);
 }
 void testTypewriter() {
-  requireTyping(charactersPerSecond(0)<charactersPerSecond(15) && charactersPerSecond(15)<charactersPerSecond(30),"Speed must increase with temperature");
-  requireTyping(temperatureGroup(9)==0 && temperatureGroup(10)==1 && temperatureGroup(20)==2,"Temperature boundaries");
-  setEnvironment(12,65);setPoem("The quiet garden","waits for rain","beside the door.");
+  requireTyping(charactersPerSecond(roomBaselineC)<charactersPerSecond(roomBaselineC+1.5) && charactersPerSecond(roomBaselineC+1.5)<charactersPerSecond(roomBaselineC+2),"Speed must increase in the gentle band");
+  requireTyping(temperatureGroup(roomBaselineC)==0 && temperatureGroup(roomBaselineC+1)==1 && temperatureGroup(roomBaselineC+2)==2,"Relative temperature boundaries");
+  setEnvironment(roomBaselineC,65);setPoem("The quiet garden","waits for rain","beside the door.");
   advanceTyping(1);float before=typedCharacters;String existing=join(poem,"\n");
-  setEnvironment(13,65);
+  setEnvironment(roomBaselineC+.5,65);
   requireTyping(typedCharacters==before && join(poem,"\n").equals(existing),"Within-band changes must preserve progress");
   advanceTyping(.5);requireTyping(typedCharacters>before,"Typing should continue");
   typedCharacters=poem[0].length()+1+3;
   requireTyping(typedLine(0).equals(poem[0]) && typedLine(1).equals("wai") && typedLine(2).length()==0,"Line-by-line reveal");
-  for(int v=0;v<3;v++) {
+  for(int v=0;v<versionNames.length;v++) {
     visualVersion=v;renderPaper(0);paper.save(sketchPath("exports/typewriter-v"+(v+1)+"-partial.png"));
     fullPoemForExport=true;renderPaper(0);paper.save(sketchPath("exports/typewriter-v"+(v+1)+"-full.png"));fullPoemForExport=false;
   }
-  setEnvironment(25,65);requireTyping(mood==2 && typedCharacters==0,"Crossing a band restarts with its poem group");
+  setEnvironment(roomBaselineC+2,65);requireTyping(mood==2 && typedCharacters==0,"Crossing a band restarts with its poem group");
   println("PASS: increasing speed, temperature groups, preserved progress, sequential reveal, all three styles.");
 }
 
@@ -510,9 +606,9 @@ volatile boolean einkSending=false;
 String bridgeStatus="Notebook not linked: run its export section, then press B.";
 long bridgeStamp=-1;
 int nextBridgePoll=0;
-volatile int bridgeRequest=0;
-volatile String pendingBridgePoem=null,pendingBridgeError=null;
+java.util.concurrent.CompletableFuture<JSONObject> pendingBridgeRemix;
 java.util.concurrent.ExecutorService poetryWorker=java.util.concurrent.Executors.newSingleThreadExecutor();
+java.util.concurrent.ExecutorService einkWorker=java.util.concurrent.Executors.newSingleThreadExecutor();
 void initializeBridge() {
   bridgeTest=args!=null && args.length>0 && args[0].equals("--bridge-test");
   try {
@@ -541,6 +637,12 @@ void reloadBridge(boolean initial) {
     for(int i=0;i<verbs.size();i++) blinkingVerbs[i]=verbs.getString(i);
     String[] helpers={"is","are","was","were","can"};
     for(int i=0;i<helpers.length;i++) blinkingVerbs[verbs.size()+i]=helpers[i];
+    float nextBaseline = data.getFloat("preview_baseline_c", roomBaselineC);
+    if (!aht20Active && Float.isFinite(nextBaseline)) {
+      temperature += nextBaseline - roomBaselineC;
+      roomBaselineC = nextBaseline;
+      mood = temperatureGroup(temperature);
+    }
     bridgeStamp=manifest.lastModified();bridgeReady=true;
     bridgeStatus="Linked source "+data.getString("source_key")+" | "+bridgeMethod+" | local / offline";
     if(!initial && !bridgeTest && !aht20Active) requestBridgePoem();
@@ -548,12 +650,15 @@ void reloadBridge(boolean initial) {
 }
 void pollBridge() {
   if(millis()>nextBridgePoll) {nextBridgePoll=millis()+1000;reloadBridge(false);}
-  if (aht20Active) return;
-  if(pendingBridgeError!=null) {bridgeStatus=pendingBridgeError;pendingBridgeError=null;}
-  if(pendingBridgePoem!=null) {
-    String json=pendingBridgePoem;pendingBridgePoem=null;
-    try {applyBridgeResult(parseJSONObject(json));}
-    catch(Exception e) {bridgeStatus="Could not read the local Python response.";}
+  if (pendingBridgeRemix == null || !pendingBridgeRemix.isDone()) return;
+  java.util.concurrent.CompletableFuture<JSONObject> completed = pendingBridgeRemix;
+  pendingBridgeRemix = null;
+  try {
+    applyBridgeResult(completed.join());
+  } catch (java.util.concurrent.CompletionException e) {
+    setRemixStatus("Local remix failed: " + e.getCause().getMessage());
+  } catch (RuntimeException e) {
+    setRemixStatus("Could not read the local Python response.");
   }
 }
 JSONObject runLocalPoem(String directory,String python,String method,int score) throws Exception {
@@ -565,40 +670,99 @@ JSONObject runLocalPoem(String directory,String python,String method,int score) 
   if(process.exitValue()!=0) throw new RuntimeException("Python runtime failed");
   return parseJSONObject(output);
 }
+void setRemixStatus(String message) {
+  if (aht20Active) aht20Status = message;
+  else bridgeStatus = message;
+}
+void cancelPendingRemix() {
+  if (pendingBridgeRemix == null) return;
+  pendingBridgeRemix.cancel(false);
+  pendingBridgeRemix = null;
+}
 void requestBridgePoem() {
-  final int request=++bridgeRequest;
-  final String directory=bridgeOutput,python=bridgePython,method=bridgeMethod;
-  final int score=mood==0?20:(mood==1?50:80);
-  pendingBridgePoem=null;pendingBridgeError=null;
-  bridgeStatus="Generating from local Notebook bank: "+method+" / "+moodNames[mood];
-  poetryWorker.submit(new Runnable(){public void run(){
-    if(request!=bridgeRequest) return;
+  cancelPendingRemix();
+  final String directory = bridgeOutput, python = bridgePython;
+  final String method = aht20Active ? "rules" : bridgeMethod;
+  final int score = mood == 0 ? 20 : (mood == 1 ? 50 : 80);
+  setRemixStatus("Remixing from the Notebook bank | " + method + " / " + moodNames[mood]);
+  pendingBridgeRemix = java.util.concurrent.CompletableFuture.supplyAsync(() -> {
     try {
-      JSONObject result=runLocalPoem(directory,python,method,score);
-      if(request==bridgeRequest) pendingBridgePoem=result.toString();
-    } catch(Exception e) {if(request==bridgeRequest) pendingBridgeError="Local generation failed: "+e.getMessage();}
-  }});
+      return runLocalPoem(directory, python, method, score);
+    } catch (Exception e) {
+      throw new java.util.concurrent.CompletionException(e);
+    }
+  }, poetryWorker);
+}
+String[] readPoemLines(JSONObject result) {
+  JSONArray source = result.hasKey("lines") ? result.getJSONArray("lines") : null;
+  if (source == null || source.size() < MIN_POEM_LINES || source.size() > MAX_POEM_LINES) return null;
+  String[] lines = new String[source.size()];
+  for (int i = 0; i < lines.length; i++) {
+    lines[i] = source.getString(i);
+    if (lines[i].trim().isEmpty()) return null;
+  }
+  return lines;
+}
+class BorrowedAction {
+  final int row, start, sourceLine;
+  final String excerpt;
+  BorrowedAction(int row, int start, int sourceLine, String excerpt) {
+    this.row = row;
+    this.start = start;
+    this.sourceLine = sourceLine;
+    this.excerpt = excerpt;
+  }
+}
+BorrowedAction borrowedAction;
+
+BorrowedAction readBorrowedAction(JSONObject result, String[] lines) {
+  if (!result.hasKey("materials")) return null;
+  try {
+    JSONArray materials = result.getJSONArray("materials");
+    if (materials == null || materials.size() != lines.length) return null;
+    for (int row = 0; row < lines.length; row++) {
+      JSONObject item = materials.getJSONObject(row);
+      if (!"action_transfer".equals(item.getString("origin", ""))) continue;
+      JSONArray pieces = item.getJSONArray("pieces");
+      if (pieces == null || pieces.size() < 2) continue;
+      String subject = pieces.getString(0) + " ";
+      String line = lines[row];
+      if (line.length() <= subject.length() || !line.regionMatches(true, 0, subject, 0, subject.length())) continue;
+      JSONArray sources = item.hasKey("sources") ? item.getJSONArray("sources") : null;
+      int sourceLine = sources != null && sources.size() >= 2 ? sources.getJSONObject(1).getInt("line", -1) : -1;
+      return new BorrowedAction(row, subject.length(), sourceLine, pieces.getString(1));
+    }
+  } catch (RuntimeException e) {
+    println("Could not read optional action evidence | " + e.getMessage());
+  }
+  return null;
 }
 void applyBridgeResult(JSONObject result) {
-  JSONArray lines=result.getJSONArray("lines");
-  if(lines==null || lines.size()!=3) {
-    bridgeStatus=result.getString("message","No local poem available. Prepare this bank in Notebook.");
+  String[] lines = readPoemLines(result);
+  if (lines == null) {
+    setRemixStatus(result.getString("message", "No local poem available. Prepare this bank in Notebook."));
     return;
   }
-  setPoem(lines.getString(0),lines.getString(1),lines.getString(2));
-  bridgeStatus="Notebook connected | "+bridgeMethod+" / "+result.getString("mood")+" | local / offline";
+  setPoem(lines);
+  borrowedAction = readBorrowedAction(result, lines);
+  if (aht20Active) {
+    aht20Status = "Notebook source remix | AHT20 / " + result.getString("mood") + " / " + lines.length + " lines";
+    if (!einkSending) einkStatus = " | Press S to send to ThinkInk";
+  } else {
+    bridgeStatus = "Notebook connected | " + bridgeMethod + " / " + result.getString("mood") + " | local / offline";
+  }
 }
 void testBridge() {
   try {
     requireTyping(bridgeReady,"Notebook bridge must load");
     for(int score:new int[]{20,50,80}) {
       JSONObject result=runLocalPoem(bridgeOutput,bridgePython,"rules",score);
-      requireTyping(result.getJSONArray("lines").size()==3,"Three lines from Python");
+      requireTyping(readPoemLines(result)!=null,"Two to five lines from Python");
       applyBridgeResult(result);
-      for(int v=0;v<3;v++) {visualVersion=v;fullPoemForExport=true;renderPaper(0);paper.save(sketchPath("exports/bridge-"+score+"-v"+(v+1)+".png"));}
+      for(int v=0;v<versionNames.length;v++) {visualVersion=v;fullPoemForExport=true;renderPaper(0);paper.save(sketchPath("exports/bridge-"+score+"-v"+(v+1)+".png"));}
     }
     JSONObject llm=runLocalPoem(bridgeOutput,bridgePython,"llm_bank",50);
-    requireTyping(llm.getJSONArray("lines").size()==3 || llm.hasKey("message"),"LLM bank or explicit missing-bank status");
+    requireTyping(readPoemLines(llm)!=null || !llm.getString("message","").isEmpty(),"LLM bank or explicit missing-bank status");
     println("PASS: Notebook -> Python runtime -> Processing, three moods, three styles, exported verb forms.");
   } catch(Exception e) {throw new RuntimeException(e);}
 }
@@ -620,22 +784,32 @@ void refreshAht20() {
   try {
     JSONObject sample = loadJSONObject(file.getAbsolutePath());
     if (sample == null || !"AHT20".equals(sample.getString("sensor", ""))) return;
-    JSONArray lines = sample.getJSONArray("lines");
-    if (lines == null || lines.size() != 3) return;
-
-    String[] next = {lines.getString(0), lines.getString(1), lines.getString(2)};
+    String[] next = readPoemLines(sample);
+    if (next == null) return;
     float sampleTemperature = sample.getFloat("temperatureC");
     float sampleHumidity = sample.getFloat("humidityRH");
     if (!Float.isFinite(sampleTemperature) || !Float.isFinite(sampleHumidity)) return;
 
+    // A newly measured sample always takes precedence over an in-flight remix.
+    cancelPendingRemix();
     aht20Active = true;
     temperature = sampleTemperature;
     humidity = sampleHumidity;
-    mood = temperatureGroup(temperature);
-    if (!java.util.Arrays.equals(poem, next)) setPoem(next[0], next[1], next[2]);
-    aht20Status = "Notebook sensor sample | AHT20 / " + sample.getString("mood");
+    float baseline = sample.getFloat("baselineC", Float.NaN);
+    liveHasBaseline = Float.isFinite(baseline);
+    if (liveHasBaseline) roomBaselineC = baseline;
+    // Legacy samples use the freezing point. New samples use the room reference for the installation.
+    float snowThresholdC = liveHasBaseline ? roomBaselineC - 1 : 0;
+    weather = weatherFromReadings(temperature, humidity, snowThresholdC);
+    float rate = sample.getFloat("typingCharsPerSecond", Float.NaN);
+    liveTypingRate = rate > 0 && Float.isFinite(rate) ? rate : Float.NaN;
+    int sampleMood = java.util.Arrays.asList(moodNames).indexOf(sample.getString("mood", "").toUpperCase(java.util.Locale.ROOT));
+    mood = sampleMood >= 0 ? sampleMood : temperatureGroup(temperature);
+    setPoem(next);
+    borrowedAction = readBorrowedAction(sample, next);
+    aht20Status = "Notebook sensor sample | AHT20 / " + moodNames[mood].toLowerCase(java.util.Locale.ROOT) + " / " + next.length + " lines";
     if (!einkSending) einkStatus = " | Press S to send to ThinkInk";
-    println(aht20Status + " | " + temperature + " C / " + humidity + "% RH | " + String.join(" / ", next));
+    println(aht20Status + " | " + temperature + " C / " + humidity + "% RH | " + weatherNames[weather] + " | " + String.join(" / ", next));
   } catch (RuntimeException e) {
     println("Could not read the Notebook sample | " + e.getMessage());
   }
@@ -666,7 +840,7 @@ void sendEpaperFrame(String imagePath) {
   final String script = dataPath("thinkink_bridge.py");
   einkSending = true;
   einkStatus = " | Sending to ThinkInk / waiting for refresh";
-  poetryWorker.submit(new Runnable() { public void run() {
+  einkWorker.submit(new Runnable() { public void run() {
     try {
       ProcessBuilder builder = new ProcessBuilder(python, script, "frame", imagePath)
         .redirectErrorStream(true);
