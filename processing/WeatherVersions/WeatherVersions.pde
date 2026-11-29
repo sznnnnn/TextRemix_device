@@ -199,62 +199,57 @@ void renderPaper(float phase) {
   renderDots(phase);
 }
 void renderDots(float phase) {
-  paper.beginDraw(); paper.background(ink[0]);
+  paper.beginDraw();
+  randomSeed(48); // Stable layout: no random flicker between frames.
+  drawDotWeatherFrame(phase);
+  drawTypedLines(ink[1],19,108,26,73);
+  paper.endDraw();
+  quantize();
+}
+void drawDotWeatherFrame(float phase) {
+  paper.background(ink[0]);
   paper.textFont(small); paper.textAlign(LEFT, TOP); paper.fill(ink[1]);
   paper.text("WEATHER / TEXT REMIX", 14, 9);
   paper.textAlign(RIGHT, TOP);
   paper.text(weatherNames[weather] + " / " + nf(temperature,0,1) + "C / " + int(humidity) + "%", 370, 9);
-  randomSeed(48); // Stable layout: no random flicker between frames.
   drawWeather(phase);
   // Leave a clear reading zone for up to five lines.
   paper.noStroke(); paper.fill(ink[0]); paper.rect(24, 54, 336, 98);
-  drawTypedLines(ink[1],19,108,26,73);
-  paper.textFont(small); paper.textAlign(LEFT, BASELINE); paper.fill(ink[1]);
-  // Source-title footer removed at the user's request.
+  paper.fill(ink[1]);
   paper.textAlign(RIGHT, BASELINE); paper.text("REMIX " + nf(edition+1, 2), 370, 170);
-  paper.endDraw();
-  quantize();
 }
 void renderPoemSheet() {
   paper.beginDraw();
-  paper.background(ink[0]);
-  drawWeather(0);
-  paper.noStroke();
-  paper.fill(ink[0]);
-  paper.rect(23, 48, 338, 104);
-
-  paper.textFont(mono);
-  paper.textSize(10);
-  paper.textAlign(RIGHT, TOP);
-  paper.fill(ink[1]);
-  paper.text(weatherNames[weather] + " · " + nf(humidity, 0, 1) + "% RH", 365, 8);
+  drawDotWeatherFrame(0);
 
   boolean compact = poem.length > 3;
   float size = compact ? 14 : 17;
   float step = compact ? 20 : 25;
-  float margin = 44;
-  float width = paper.width - 2 * margin;
+  float pause = compact ? 0 : 5;
+  float firstBaseline = 106 - (step * (poem.length - 1) + pause) / 2;
+  float sideMargin = 42;
+  float maxPoemWidth = paper.width - sideMargin * 2;
   paper.textFont(body);
   paper.textSize(size);
   float longest = 0;
   for (String line : poem) longest = max(longest, paper.textWidth(line));
-  if (longest > width) paper.textSize(size * width / longest);
+  if (longest > maxPoemWidth) paper.textSize(size * maxPoemWidth / longest);
 
-  float secondIndent = poem.length > 2 && paper.textWidth(poem[1]) <= width - 20 ? 20 : 0;
+  float secondIndent = poem.length > 2 && paper.textWidth(poem[1]) <= maxPoemWidth - 20 ? 20 : 0;
   float blockWidth = 0;
   for (int row = 0; row < poem.length; row++) {
     float indent = row == 1 ? secondIndent : 0;
     blockWidth = max(blockWidth, indent + paper.textWidth(poem[row]));
   }
-  // Measure complete lines so the block stays in place throughout typing.
-  float left = constrain((paper.width - blockWidth) / 2, margin, 72);
+  // Anchor the whole poem before typing so revealed lines stay in place.
+  float left = (paper.width - blockWidth) / 2;
   paper.textAlign(LEFT, BASELINE);
   boolean showCitation = false;
   for (int row = 0; row < poem.length; row++) {
     String full = poem[row], visible = typedLine(row);
     float x = left + (row == 1 ? secondIndent : 0);
-    float baseline = (compact ? 65 : 70) + row * step;
-    if (!compact && row == poem.length - 1) baseline += 5;
+    float baseline = firstBaseline + row * step;
+    if (row == poem.length - 1) baseline += pause;
     paper.fill(ink[1]);
     paper.text(visible, x, baseline);
     if (cursorRow() == row) drawTypingCursor(x + paper.textWidth(visible), baseline, ink[1]);
@@ -270,7 +265,8 @@ void renderPoemSheet() {
     paper.textFont(mono);
     paper.textSize(10);
     float citationWidth = paper.textWidth(citation);
-    float available = paper.width - margin - left;
+    // Leave room for the remix counter at the right edge.
+    float available = paper.width - 66 - left;
     if (citationWidth > available) paper.textSize(10 * available / citationWidth);
     paper.fill(ink[1]);
     paper.text(citation, left, 170);
