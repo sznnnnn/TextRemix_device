@@ -2,15 +2,15 @@
   "method": "rules",
   "mood": "gentle",
   "lines": [
-    "was very grateful to the little birds",
-    "his tail",
-    "it was",
-    "the fire called them",
+    "was very grateful to the little birds!",
+    "his tail.",
+    "it was!",
+    "the fire called them?",
     "came his voice"
   ],
   "materials": [
     {
-      "text": "was very grateful to the little birds",
+      "text": "was very grateful to the little birds!",
       "origin": "source_cut_up",
       "pieces": [
         "was very grateful to the little birds"
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "text": "his tail",
+      "text": "his tail.",
       "origin": "source_cut_up",
       "pieces": [
         "his tail"
@@ -46,7 +46,7 @@
       "moods": []
     },
     {
-      "text": "it was",
+      "text": "it was!",
       "origin": "source_cut_up",
       "pieces": [
         "It was"
@@ -61,7 +61,7 @@
       "moods": []
     },
     {
-      "text": "the fire called them",
+      "text": "the fire called them?",
       "origin": "action_transfer",
       "pieces": [
         "the fire",

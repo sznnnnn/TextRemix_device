@@ -1,6 +1,8 @@
 # Weather Poetry · AHT20 与 ThinkInk
 
-**AHT20 测温湿度 → Feather 经 USB 把读数给本地 Jupyter Notebook → Notebook 生成 2–5 行诗 → Processing 排版 → 按 S 把一张四色画面发回 Feather → 墨水屏刷新。**
+适用于 `v4_261130`。
+
+**AHT20 测温湿度 → Feather 经 USB 把读数给本地 Jupyter Notebook → Notebook 生成 2–5 行诗 → Processing 排版并发送四色画面 → 墨水屏刷新。**
 
 解压后一起保留三个文件夹。打开 Arduino 草图和 Processing 草图时，也保留各自的同名目录及其内容。
 
@@ -56,7 +58,7 @@
 }
 ~~~
 
-在解压后的 **WeatherPoetry** 目录打开终端。第一次安装 Python 依赖和准备英文词性模型时需要联网。
+在项目根目录 **v4_261130** 打开终端。第一次安装 Python 依赖和准备英文词性模型时需要联网。
 
 **macOS 终端**
 
@@ -86,10 +88,10 @@ py -3 -m venv .venv-win
    sample = capture_poem()
    ~~~
 
-4. Processing 窗口底部显示 **Notebook sensor sample | AHT20** 后，默认的 **POEM SHEET** 会逐字显示诗句。点一下预览窗口并按 **S**，程序会保存一张 384×180 PNG 并发到墨水屏。
-5. 看到 **ThinkInk OK** 后，检查墨水屏的画面。按空格可用同一笔温湿度重组一首。`V` 换版式，`1–4` 临时比较天气图案，`F` 换字体。
+4. T₀ 设置好后，在 Notebook 第 12 节运行 `start_auto_weather()` 所在的自动采样格。Processing 底部显示 **AHT20 AUTO**。连续两笔读数进入新档后会换诗并刷屏。要暂停自动采样，单独运行 `stop_auto_weather()`。
+5. 点一下 Processing 预览窗口，按 **S** 会按当前温度档换一首，再保存成 384×180 PNG 并发给墨水屏。刷新中会等这一帧完成，再送最新的一首。按空格可在预览里另换一首。`V` 换版式，`F` 换字体。`1–4` 分别锁定晴、云、雨、雪，`0` 回到自动。**Enter** 发送当前选好的诗、图案和字体。
 
-实测温度低于 T₀ + 1°C 时选 `quiet`，从 T₀ + 1°C 到低于 T₀ + 2°C 时选 `gentle`，达到 T₀ + 2°C 时选 `bright`。天气点阵随温湿度自动切换。换场地后重新设定 T₀。
+实测温度低于 T₀ + 1°C 时选 `quiet`，从 T₀ + 1°C 到低于 T₀ + 2°C 时选 `gentle`，达到 T₀ + 2°C 时选 `bright`。温度低于或等于 T₀ − 1°C 时自动用雪点阵，其余 quiet 档用云，gentle 用雨，bright 用晴。随机生成的诗会在部分行末加入 `, . ? !`。换场地后重新设定 T₀。
 
 ## 卡在哪一步就查哪一项
 

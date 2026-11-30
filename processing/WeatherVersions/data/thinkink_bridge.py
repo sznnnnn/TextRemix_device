@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import contextmanager
+import errno
 import json
 import math
 import os
@@ -20,7 +21,7 @@ PALETTE = {(255, 255, 255): 0, (0, 0, 0): 1, (204, 34, 34): 2, (230, 184, 0): 3}
 
 
 @contextmanager
-def open_feather():
+def open_feather(wait_for_sample=False):
     config = json.loads(CONFIG.read_text(encoding="utf-8-sig"))
     port = config.get("serial_port", "").strip()
     if not port:
@@ -31,10 +32,16 @@ def open_feather():
         board.port = port
         board.dtr = True  # Native USB CDC uses DTR to mark a connected host.
         board.rts = False
-        try:
-            board.open()
-        except serial.SerialException as exc:
-            raise RuntimeError(f"Close Serial Monitor or other serial apps and check {port}. {exc}") from exc
+        deadline = time.monotonic() + (2 if wait_for_sample else 0)
+        while True:
+            try:
+                board.open()
+                break
+            except serial.SerialException as exc:
+                busy = exc.errno in {errno.EBUSY, errno.EAGAIN} or "exclusively lock" in str(exc)
+                if not busy or time.monotonic() >= deadline:
+                    raise RuntimeError(f"Close Serial Monitor or other serial apps and check {port}. {exc}") from exc
+                time.sleep(0.15)
         time.sleep(0.3)
         board.reset_input_buffer()
         yield board
@@ -85,7 +92,7 @@ def pack_frame(png):
 
 def send_frame(png):
     frame = pack_frame(png)
-    with open_feather() as board:
+    with open_feather(wait_for_sample=True) as board:
         board.write(b"F")
         for row in range(HEIGHT):
             if board.read(1) != b"R":
