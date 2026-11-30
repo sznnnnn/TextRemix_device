@@ -29,6 +29,7 @@ String[][] moodEnd={
 };
 boolean fontBatch = false;
 int weather = 1, edition = 0;
+int automaticPattern = 1, candidatePattern = -1, manualPattern = -1;
 float roomBaselineC = 20, temperature = 21.5, humidity = 65;
 boolean motion = true;
 boolean batch = false;
@@ -58,10 +59,16 @@ float typedCharacters=0;
 int lastTypingTick=0;
 boolean fullPoemForExport=false, typingTest=false;
 int temperatureGroup(float c) { return c < roomBaselineC + 1 ? 0 : (c < roomBaselineC + 2 ? 1 : 2); }
-int weatherFromReadings(float temperatureC, float humidityRH, float snowThresholdC) {
-  if (humidityRH < 60) return 0;  // CLEAR
-  if (humidityRH < 75) return 1;  // CLOUD
-  return temperatureC <= snowThresholdC ? 3 : 2;  // SNOW or RAIN
+int patternForTemperature(float temperatureC, float snowThresholdC, int temperatureBand) {
+  if (temperatureC <= snowThresholdC) return 3;  // SNOW
+  if (temperatureBand == 0) return 1;  // CLOUD
+  if (temperatureBand == 1) return 2;  // RAIN
+  return 0;  // CLEAR
+}
+void updateAutomaticPattern(int suggested, boolean immediate) {
+  if (immediate || suggested == candidatePattern) automaticPattern = suggested;
+  candidatePattern = suggested;
+  weather = manualPattern >= 0 ? manualPattern : automaticPattern;
 }
 float charactersPerSecond(float c) {
   if (aht20Active && Float.isFinite(liveTypingRate)) return liveTypingRate;
@@ -140,7 +147,7 @@ void drawTypedLines(int foreground,float fontSize,float center,float leading,flo
 
 void settings() { size(1152, 640); pixelDensity(1); noSmooth(); }
 void setup() {
-  surface.setTitle("Weather Poetry | V version · 1–4 compare weather · F font · R replay · S send and replay");
+  surface.setTitle("Weather Poetry | 0 auto pattern · 1–4 manual · SPACE poem · F font · S new + send · ENTER send current");
   paper = createGraphics(384, 180, JAVA2D);
   paper.noSmooth();
   poemFonts = new PFont[fontNames.length];
@@ -166,7 +173,7 @@ void setup() {
   if (fullPoemForExport) visualVersion = 0;
   mood=temperatureGroup(temperature);
   initializeBridge();
-  weather = weatherFromReadings(temperature, humidity, roomBaselineC - 1);
+  updateAutomaticPattern(patternForTemperature(temperature, roomBaselineC - 1, mood), true);
   remix();
 }
 void draw() {
@@ -174,6 +181,7 @@ void draw() {
   if(bridgeTest) { testBridge();exit();return; }
   refreshAht20();
   pollBridge();
+  sendQueuedFrame();
   int now=millis();advanceTyping((now-lastTypingTick)/1000.0);lastTypingTick=now;
   background(234, 232, 225);
   float phase = motion ? millis() / 1000.0 : stoppedPhase;
@@ -181,9 +189,11 @@ void draw() {
   image(paper, 0, 0, 1152, 540);
   fill(25); textFont(ui); textAlign(LEFT, TOP);
   textSize(12);
-  text("V version: " + versionNames[visualVersion] + "     TEMP GROUP: " + moodNames[mood] + "     1-4 compare     G method     SPACE remix     B reload     A motion     F font     R replay     S send/replay",24,561);
+  text("V layout: " + versionNames[visualVersion] + "     TEMP GROUP: " + moodNames[mood] + "     0 auto pattern     1-4 manual     SPACE poem     F font     S new + send     ENTER send current",24,561);
   String reference = !aht20Active || liveHasBaseline ? "   |   T0 " + nf(roomBaselineC, 0, 1) + " C" : "";
-  text((aht20Active ? "AHT20 SAMPLE  /  " : "SIMULATED WEATHER  /  ") + nf(temperature, 0, 1) + " C" + reference + "   |   " + nf(humidity, 0, 1) + "% RH   |   " + weatherNames[weather] + "   |   " + nf(charactersPerSecond(temperature), 0, 1) + " chars/sec", 24, 591);
+  String sensorMode = aht20Active ? (automaticAht20 ? "AHT20 AUTO" : "AHT20 SAMPLE") : "SIMULATED WEATHER";
+  String patternMode = manualPattern >= 0 ? "manual" : "auto";
+  text(sensorMode + "  /  " + nf(temperature, 0, 2) + " C" + reference + "   |   " + nf(humidity, 0, 1) + "% RH   |   " + weatherNames[weather] + " (" + patternMode + ")   |   " + nf(charactersPerSecond(temperature), 0, 1) + " chars/sec", 24, 591);
   textSize(12);text((aht20Active ? aht20Status : bridgeStatus) + einkStatus,24,619);
   if(comparisonBatch) { exportComparisons(); exit(); }
   if (fontBatch) { exportFontComparison(); exit(); }
@@ -244,7 +254,6 @@ void renderPoemSheet() {
   // Anchor the whole poem before typing so revealed lines stay in place.
   float left = (paper.width - blockWidth) / 2;
   paper.textAlign(LEFT, BASELINE);
-  boolean showCitation = false;
   for (int row = 0; row < poem.length; row++) {
     String full = poem[row], visible = typedLine(row);
     float x = left + (row == 1 ? secondIndent : 0);
@@ -255,21 +264,21 @@ void renderPoemSheet() {
     if (cursorRow() == row) drawTypingCursor(x + paper.textWidth(visible), baseline, ink[1]);
     if (borrowedAction != null && borrowedAction.row == row && visible.length() == full.length()) {
       float start = paper.textWidth(full.substring(0, borrowedAction.start));
+      float end = paper.textWidth(full.substring(0, borrowedAction.end));
       paper.fill(ink[2]);
-      paper.rect(x + start, baseline + 2, paper.textWidth(full) - start, 2);
-      showCitation = !compact && borrowedAction.sourceLine > 0;
+      paper.rect(x + start, baseline + 2, end - start, 2);
     }
   }
-  if (showCitation) {
-    String citation = "SOURCE " + borrowedAction.sourceLine + "  \"" + borrowedAction.excerpt + "\"";
+  if (!sourceFooter.isEmpty()) {
+    float footerLeft = 26;
     paper.textFont(mono);
     paper.textSize(10);
-    float citationWidth = paper.textWidth(citation);
+    float citationWidth = paper.textWidth(sourceFooter);
     // Leave room for the remix counter at the right edge.
-    float available = paper.width - 66 - left;
+    float available = paper.width - 66 - footerLeft;
     if (citationWidth > available) paper.textSize(10 * available / citationWidth);
     paper.fill(ink[1]);
-    paper.text(citation, left, 170);
+    paper.text(sourceFooter, footerLeft, 170);
   }
   paper.endDraw();
   quantize();
@@ -347,11 +356,11 @@ void remix() {
   randomSeed(2026+edition*79+mood*19);
   setPoem(moodOpen[mood][int(random(3))], middle[int(random(3))], moodEnd[mood][int(random(3))]);
 }
-// Update the simulated temperature and humidity without changing the weather pattern.
+// Update the simulated readings and the temperature-selected pattern.
 void setEnvironment(float tempC,float relativeHumidity) {
   temperature=constrain(tempC,-30,50); humidity=constrain(relativeHumidity,0,100);
-  weather = weatherFromReadings(temperature, humidity, roomBaselineC - 1);
   int nextMood=temperatureGroup(temperature);
+  updateAutomaticPattern(patternForTemperature(temperature, roomBaselineC - 1, nextMood), true);
   if(nextMood!=mood) {mood=nextMood;edition=0;remix();}
   // Within the current group, keep the poem and typing progress; only speed changes.
 }
@@ -359,6 +368,7 @@ void setEnvironment(float tempC,float relativeHumidity) {
 void setPoem(String... lines) {
   poem = lines;
   borrowedAction = null;
+  sourceFooter = "";
   restartTyping();
 }
 String exportFrame() {
@@ -387,16 +397,27 @@ String exportFrame() {
 }
 void keyPressed() {
   if (aht20Active && (key == CODED || key == 'g' || key == 'G')) return;
-  if(key>='1' && key<='4') weather=key-'1'; // Compare until the next sensor or simulated reading.
+  if (key == '0' || (key >= '1' && key <= '4')) {
+    manualPattern = key == '0' ? -1 : key - '1';
+    weather = manualPattern >= 0 ? manualPattern : automaticPattern;
+  }
   if(key==' ') { edition++; remix(); }
   if(key=='a'||key=='A') { if(motion) stoppedPhase=millis()/1000.0; motion=!motion; }
   if(key=='v'||key=='V') visualVersion=(visualVersion+1)%versionNames.length;
   if(key=='r'||key=='R') restartTyping();
   if(key=='b'||key=='B') {reloadBridge(true);if(bridgeReady && !aht20Active) requestBridgePoem();}
   if(key=='g'||key=='G') {bridgeMethod=bridgeMethod.equals("rules")?"llm_bank":"rules";if(bridgeReady) requestBridgePoem();}
-  if ((key=='s' || key=='S') && !einkSending) {
-    sendEpaperFrame(exportFrame());
-    restartTyping();
+  if (key=='s' || key=='S') {
+    if (bridgeReady) {
+      edition++;
+      requestBridgePoem(true);
+    } else {
+      setRemixStatus("Run All in Notebook to link the source bank, then press S.");
+    }
+  }
+  if (key == ENTER || key == RETURN) {
+    if (bridgeReady) framePending = true;
+    else setRemixStatus("Run All in Notebook to link the source bank, then press Enter.");
   }
   if(key=='f'||key=='F') { fontChoice=(fontChoice+1)%poemFonts.length; body=poemFonts[fontChoice]; }
   if(keyCode==UP) setEnvironment(temperature+1,humidity);
@@ -599,6 +620,7 @@ boolean bridgeReady=false,bridgeTest=false;
 String bridgeManifestPath="",bridgeOutput="",bridgePython="",bridgeMethod="rules";
 volatile String einkStatus="";
 volatile boolean einkSending=false;
+boolean framePending=false, remixForScreen=false;
 String bridgeStatus="Notebook not linked: run its export section, then press B.";
 long bridgeStamp=-1;
 int nextBridgePoll=0;
@@ -649,16 +671,34 @@ void pollBridge() {
   if (pendingBridgeRemix == null || !pendingBridgeRemix.isDone()) return;
   java.util.concurrent.CompletableFuture<JSONObject> completed = pendingBridgeRemix;
   pendingBridgeRemix = null;
+  boolean shouldSend = remixForScreen;
+  remixForScreen = false;
   try {
-    applyBridgeResult(completed.join());
+    JSONObject result = completed.join();
+    if (shouldSend && java.util.Arrays.equals(poem, readPoemLines(result))) {
+      setRemixStatus("Press S again to choose a different poem.");
+    } else if (applyBridgeResult(result) && shouldSend) {
+      framePending = true;
+    }
   } catch (java.util.concurrent.CompletionException e) {
     setRemixStatus("Local remix failed: " + e.getCause().getMessage());
   } catch (RuntimeException e) {
     setRemixStatus("Could not read the local Python response.");
   }
 }
+void sendQueuedFrame() {
+  if (!framePending || einkSending || remixForScreen || !bridgeReady || fullPoemForExport) return;
+  framePending = false;
+  sendEpaperFrame(exportFrame());
+}
 JSONObject runLocalPoem(String directory,String python,String method,int score) throws Exception {
-  ProcessBuilder builder = new ProcessBuilder(python, new java.io.File(directory, "offline_remix.py").getAbsolutePath(), "--score", str(score), "--method", method).redirectErrorStream(true);
+  return runLocalPoem(directory, python, method, score, new String[0]);
+}
+JSONObject runLocalPoem(String directory, String python, String method, int score, String[] previous) throws Exception {
+  String script = new java.io.File(directory, "offline_remix.py").getAbsolutePath();
+  java.util.List<String> command = new java.util.ArrayList<>(java.util.Arrays.asList(python, script, "--score", str(score), "--method", method));
+  for (String line : previous) command.add("--avoid-line=" + line);
+  ProcessBuilder builder = new ProcessBuilder(command).redirectErrorStream(true);
   builder.environment().put("PYTHONIOENCODING", "utf-8");
   Process process = builder.start();
   if(!process.waitFor(8,java.util.concurrent.TimeUnit.SECONDS)) {process.destroyForcibly();throw new RuntimeException("Python generation timed out");}
@@ -674,16 +714,23 @@ void cancelPendingRemix() {
   if (pendingBridgeRemix == null) return;
   pendingBridgeRemix.cancel(false);
   pendingBridgeRemix = null;
+  remixForScreen = false;
 }
 void requestBridgePoem() {
+  requestBridgePoem(false);
+}
+void requestBridgePoem(boolean sendAfterRemix) {
+  boolean shouldSend = sendAfterRemix || remixForScreen;
   cancelPendingRemix();
+  remixForScreen = shouldSend;
   final String directory = bridgeOutput, python = bridgePython;
   final String method = aht20Active ? "rules" : bridgeMethod;
   final int score = mood == 0 ? 20 : (mood == 1 ? 50 : 80);
+  final String[] previous = poem.clone();
   setRemixStatus("Remixing from the Notebook bank | " + method + " / " + moodNames[mood]);
   pendingBridgeRemix = java.util.concurrent.CompletableFuture.supplyAsync(() -> {
     try {
-      return runLocalPoem(directory, python, method, score);
+      return runLocalPoem(directory, python, method, score, previous);
     } catch (Exception e) {
       throw new java.util.concurrent.CompletionException(e);
     }
@@ -700,16 +747,16 @@ String[] readPoemLines(JSONObject result) {
   return lines;
 }
 class BorrowedAction {
-  final int row, start, sourceLine;
-  final String excerpt;
-  BorrowedAction(int row, int start, int sourceLine, String excerpt) {
+  final int row, start, end, sourceLine;
+  BorrowedAction(int row, int start, int end, int sourceLine) {
     this.row = row;
     this.start = start;
+    this.end = end;
     this.sourceLine = sourceLine;
-    this.excerpt = excerpt;
   }
 }
 BorrowedAction borrowedAction;
+String sourceFooter = "";
 
 BorrowedAction readBorrowedAction(JSONObject result, String[] lines) {
   if (!result.hasKey("materials")) return null;
@@ -726,27 +773,63 @@ BorrowedAction readBorrowedAction(JSONObject result, String[] lines) {
       if (line.length() <= subject.length() || !line.regionMatches(true, 0, subject, 0, subject.length())) continue;
       JSONArray sources = item.hasKey("sources") ? item.getJSONArray("sources") : null;
       int sourceLine = sources != null && sources.size() >= 2 ? sources.getJSONObject(1).getInt("line", -1) : -1;
-      return new BorrowedAction(row, subject.length(), sourceLine, pieces.getString(1));
+      int end = line.length();
+      if (",.?!".indexOf(line.charAt(end - 1)) >= 0) end--;
+      if (end > subject.length()) return new BorrowedAction(row, subject.length(), end, sourceLine);
     }
   } catch (RuntimeException e) {
     println("Could not read optional action evidence | " + e.getMessage());
   }
   return null;
 }
-void applyBridgeResult(JSONObject result) {
+
+int firstSourceLine(JSONObject result) {
+  if (borrowedAction != null && borrowedAction.sourceLine > 0) return borrowedAction.sourceLine;
+  if (!result.hasKey("materials")) return -1;
+  try {
+    JSONArray materials = result.getJSONArray("materials");
+    if (materials == null) return -1;
+    for (int row = 0; row < materials.size(); row++) {
+      JSONObject item = materials.getJSONObject(row);
+      if (item == null || !item.hasKey("sources")) continue;
+      JSONArray references = item.getJSONArray("sources");
+      if (references == null) continue;
+      for (int index = 0; index < references.size(); index++) {
+        int line = references.getJSONObject(index).getInt("line", -1);
+        if (line > 0) return line;
+      }
+    }
+  } catch (RuntimeException e) {
+    println("Could not read optional source lines | " + e.getMessage());
+  }
+  return -1;
+}
+
+void loadPoemEvidence(JSONObject result, String[] lines) {
+  borrowedAction = readBorrowedAction(result, lines);
+  int line = firstSourceLine(result);
+  if (line > 0) {
+    String source = "592f9547a632".equals(result.getString("sourceKey", ""))
+      ? "Stories the Iroquois Tell Their Children" : "Source excerpt";
+    sourceFooter = source + " / Line " + line;
+  }
+}
+
+boolean applyBridgeResult(JSONObject result) {
   String[] lines = readPoemLines(result);
   if (lines == null) {
     setRemixStatus(result.getString("message", "No local poem available. Prepare this bank in Notebook."));
-    return;
+    return false;
   }
   setPoem(lines);
-  borrowedAction = readBorrowedAction(result, lines);
+  loadPoemEvidence(result, lines);
   if (aht20Active) {
     aht20Status = "Notebook source remix | AHT20 / " + result.getString("mood") + " / " + lines.length + " lines";
-    if (!einkSending) einkStatus = " | Press S to send to ThinkInk";
+    if (!einkSending) einkStatus = " | S chooses a new poem and sends it";
   } else {
     bridgeStatus = "Notebook connected | " + bridgeMethod + " / " + result.getString("mood") + " | local / offline";
   }
+  return true;
 }
 void testBridge() {
   try {
@@ -763,6 +846,8 @@ void testBridge() {
   } catch(Exception e) {throw new RuntimeException(e);}
 }
 boolean aht20Active = false;
+boolean automaticAht20 = false;
+String[] lastNotebookPoem = {};
 String aht20Status = "";
 long lastAht20Sample = -1;
 int nextAht20Check = 0;
@@ -786,8 +871,9 @@ void refreshAht20() {
     float sampleHumidity = sample.getFloat("humidityRH");
     if (!Float.isFinite(sampleTemperature) || !Float.isFinite(sampleHumidity)) return;
 
-    // A newly measured sample always takes precedence over an in-flight remix.
-    cancelPendingRemix();
+    boolean firstSample = !aht20Active;
+    int previousMood = mood;
+    int previousPattern = weather;
     aht20Active = true;
     temperature = sampleTemperature;
     humidity = sampleHumidity;
@@ -796,15 +882,26 @@ void refreshAht20() {
     if (liveHasBaseline) roomBaselineC = baseline;
     // Legacy samples use the freezing point. New samples use the room reference for the installation.
     float snowThresholdC = liveHasBaseline ? roomBaselineC - 1 : 0;
-    weather = weatherFromReadings(temperature, humidity, snowThresholdC);
     float rate = sample.getFloat("typingCharsPerSecond", Float.NaN);
     liveTypingRate = rate > 0 && Float.isFinite(rate) ? rate : Float.NaN;
     int sampleMood = java.util.Arrays.asList(moodNames).indexOf(sample.getString("mood", "").toUpperCase(java.util.Locale.ROOT));
     mood = sampleMood >= 0 ? sampleMood : temperatureGroup(temperature);
+    boolean newNotebookPoem = !java.util.Arrays.equals(lastNotebookPoem, next);
+    lastNotebookPoem = next;
+    automaticAht20 = sample.getBoolean("automatic", false);
+    int suggested = patternForTemperature(temperature, snowThresholdC, mood);
+    updateAutomaticPattern(suggested, !automaticAht20 || firstSample || previousMood != mood);
+    if (automaticAht20 && weather != previousPattern) framePending = true;
+    // Sensor-only packets update the weather without replaying the last Notebook poem.
+    if (automaticAht20 && !newNotebookPoem && previousMood == mood) return;
+    boolean requestedScreen = remixForScreen;
+    cancelPendingRemix();
+    if (automaticAht20 && !firstSample) edition++;
     setPoem(next);
-    borrowedAction = readBorrowedAction(sample, next);
+    loadPoemEvidence(sample, next);
+    framePending |= automaticAht20 || requestedScreen;
     aht20Status = "Notebook sensor sample | AHT20 / " + moodNames[mood].toLowerCase(java.util.Locale.ROOT) + " / " + next.length + " lines";
-    if (!einkSending) einkStatus = " | Press S to send to ThinkInk";
+    if (!einkSending) einkStatus = " | S chooses a new poem and sends it";
     println(aht20Status + " | " + temperature + " C / " + humidity + "% RH | " + weatherNames[weather] + " | " + String.join(" / ", next));
   } catch (RuntimeException e) {
     println("Could not read the Notebook sample | " + e.getMessage());
