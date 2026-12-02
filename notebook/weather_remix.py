@@ -12,7 +12,6 @@ import re
 
 MIN_LINES, MAX_LINES = 2, 5
 MAX_LINE_CHARS = 38
-LINE_END_MARKS = ",.?!"
 MOOD_CUES = {
     "quiet": set("quiet still sleep sleeps slept sleeping sleepy asleep rest rested wait waited waiting dark night alone nap naps silent".split()),
     "gentle": set("soft warm kind careful carefully gentle gently safe nest moss grateful cosy cozy".split()),
@@ -167,12 +166,14 @@ def remix(mood, bank, rng):
     return chosen
 
 
-def punctuate_lines(lines, rng):
-    marked = [line + rng.choice(("", "", *LINE_END_MARKS)) for line in lines]
-    if marked == lines and marked:
-        index = rng.randrange(len(marked))
-        marked[index] += rng.choice(LINE_END_MARKS)
-    return marked
+def clean_poem_lines(lines):
+    """Remove display punctuation while retaining words and line breaks."""
+    cleaned = []
+    for line in lines:
+        line = re.sub(r"[-–—/]", " ", line)
+        line = re.sub(r"[^\w\s]", "", line)
+        cleaned.append(" ".join(line.split()))
+    return cleaned
 
 
 def choose_poem(mood, phrase_bank, llm_bank, method="rules", seed=None, avoid_lines=()):
@@ -183,17 +184,17 @@ def choose_poem(mood, phrase_bank, llm_bank, method="rules", seed=None, avoid_li
                  and MIN_LINES <= len(poem) <= MAX_LINES
                  and all(isinstance(line, str) and line.strip() for line in poem)]
         if poems:
-            result["lines"] = rng.choice(poems)
+            result["lines"] = clean_poem_lines(rng.choice(poems))
         else:
             result["message"] = "Save a 2–5 line poem for this mood in section 10 first."
         return result
     if method != "rules":
         raise ValueError("Choose 'rules' or 'llm_bank'.")
 
-    previous_words = tuple(line.rstrip(LINE_END_MARKS) for line in avoid_lines)
+    previous_words = tuple(clean_poem_lines(avoid_lines))
     for _ in range(5):
         materials = remix(mood, phrase_bank, rng)
-        lines = [item["text"] for item in materials]
+        lines = clean_poem_lines([item["text"] for item in materials])
         if tuple(lines) != previous_words:
             break
     if not lines:
@@ -201,7 +202,7 @@ def choose_poem(mood, phrase_bank, llm_bank, method="rules", seed=None, avoid_li
     elif tuple(lines) == previous_words:
         result["message"] = "The source bank did not produce another combination. Try again."
     else:
-        marked = punctuate_lines(lines, rng)
+        marked = lines
         result.update(lines=marked, materials=[{**item, "text": line} for item, line in zip(materials, marked)])
     return result
 

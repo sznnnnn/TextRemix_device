@@ -4,8 +4,7 @@ Use the supplied mood and automatically extracted material bank.
 Select suitable words and phrases, then remix them into poems of 2 to 5 lines.
 Prefer mood_specific_words for emotional tone; neutral_shared vocabulary may support the imagery.
 Keep the supplied vocabulary recognizable. Add only a few linking words or grammatical changes.
-Vary punctuation across lines: ! ? . , and paired double quotation marks.
-You do not need every punctuation type in every poem.
+Do not use punctuation in the poem lines. Use words, spaces and line breaks only.
 Do not introduce a new character or setting. Follow the requested output format.
 Do not include titles, explanations or source IDs.
 

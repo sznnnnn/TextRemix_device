@@ -65,7 +65,7 @@ Run the notebook on your own computer before using the Processing bridge: it cre
 
 In Processing, **1–4** holds a clear, cloud, rain or snow pattern until **0** restores automatic selection. **Space** remixes the preview poem, **F** switches fonts and **V** changes layouts. **Enter** sends the current combination and **S** picks and sends another poem. System fonts serve as fallbacks. [Optional font sources](processing/WeatherVersions/data/fonts/FONT-SOURCES.md)
 
-POEM SHEET sets the poem inside the weather dots with a staggered second line when space permits. A red underline marks an action moved from another part of the source. Sourced poems show the work and excerpt line number at the lower left. Rule-based remixes randomly add a comma, full stop, question mark or exclamation mark at the ends of selected lines. The eInk display receives the complete **384 × 180** frame in white, black, red and yellow.
+POEM SHEET sets the poem inside the weather dots with a staggered second line when space permits. A red underline marks an action moved from another part of the source. Sourced poems show the work and excerpt line number at the lower left. Poem lines use words and line breaks without punctuation; source evidence retains the original wording. The eInk display receives the complete **384 × 180** frame in white, black, red and yellow.
 
 ## Temperature and weather
 
