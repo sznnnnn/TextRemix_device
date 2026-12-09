@@ -12,6 +12,7 @@ import re
 
 MIN_LINES, MAX_LINES = 2, 5
 MAX_LINE_CHARS = 38
+LINE_END_MARKS = ",.?!"
 MOOD_CUES = {
     "quiet": set("quiet still sleep sleeps slept sleeping sleepy asleep rest rested wait waited waiting dark night alone nap naps silent".split()),
     "gentle": set("soft warm kind careful carefully gentle gently safe nest moss grateful cosy cozy".split()),
@@ -166,35 +167,22 @@ def remix(mood, bank, rng):
     return chosen
 
 
-def clean_poem_lines(lines):
-    """Remove display punctuation while retaining words and line breaks."""
-    cleaned = []
-    for line in lines:
-        line = re.sub(r"[-–—/]", " ", line)
-        line = re.sub(r"[^\w\s]", "", line)
-        cleaned.append(" ".join(line.split()))
-    return cleaned
+def punctuate_lines(lines, rng):
+    marked = [line + rng.choice(("", "", *LINE_END_MARKS)) for line in lines]
+    if marked == lines and marked:
+        index = rng.randrange(len(marked))
+        marked[index] += rng.choice(LINE_END_MARKS)
+    return marked
 
 
-def choose_poem(mood, phrase_bank, llm_bank, method="rules", seed=None, avoid_lines=()):
+def choose_poem(mood, phrase_bank, seed=None, avoid_lines=()):
     rng = random.Random(seed)
-    result = {"method": method, "mood": mood, "lines": [], "materials": [], "message": ""}
-    if method == "llm_bank":
-        poems = [poem for poem in llm_bank.get(mood, []) if isinstance(poem, list)
-                 and MIN_LINES <= len(poem) <= MAX_LINES
-                 and all(isinstance(line, str) and line.strip() for line in poem)]
-        if poems:
-            result["lines"] = clean_poem_lines(rng.choice(poems))
-        else:
-            result["message"] = "Save a 2–5 line poem for this mood in section 10 first."
-        return result
-    if method != "rules":
-        raise ValueError("Choose 'rules' or 'llm_bank'.")
+    result = {"method": "rules", "mood": mood, "lines": [], "materials": [], "message": ""}
 
-    previous_words = tuple(clean_poem_lines(avoid_lines))
+    previous_words = tuple(line.rstrip(LINE_END_MARKS) for line in avoid_lines)
     for _ in range(5):
         materials = remix(mood, phrase_bank, rng)
-        lines = clean_poem_lines([item["text"] for item in materials])
+        lines = [item["text"] for item in materials]
         if tuple(lines) != previous_words:
             break
     if not lines:
@@ -202,7 +190,7 @@ def choose_poem(mood, phrase_bank, llm_bank, method="rules", seed=None, avoid_li
     elif tuple(lines) == previous_words:
         result["message"] = "The source bank did not produce another combination. Try again."
     else:
-        marked = lines
+        marked = punctuate_lines(lines, rng)
         result.update(lines=marked, materials=[{**item, "text": line} for item, line in zip(materials, marked)])
     return result
 
@@ -210,14 +198,12 @@ def choose_poem(mood, phrase_bank, llm_bank, method="rules", seed=None, avoid_li
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--score", type=float, required=True)
-    parser.add_argument("--method", choices=("rules", "llm_bank"), default="rules")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--avoid-line", action="append", default=[])
     args = parser.parse_args()
     folder = Path(__file__).resolve().parent
     phrases = json.loads((folder / "source_phrase_bank.json").read_text(encoding="utf-8"))
-    llm = json.loads((folder / "llm_poem_bank.json").read_text(encoding="utf-8"))
-    poem = choose_poem(mood_from_score(args.score), phrases, llm, args.method, args.seed,
+    poem = choose_poem(mood_from_score(args.score), phrases, seed=args.seed,
                        avoid_lines=args.avoid_line)
     poem["sourceKey"] = folder.name
     # Retain the source lines for each phrase without sending whole source passages.

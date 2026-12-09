@@ -11,3 +11,8 @@ nlp_cache/
 notebook/two_approaches_output/processing_bridge.json
 notebook/two_approaches_output/room_baseline.json
 processing/WeatherVersions/data/live_poem.json
+
+.runtime/
+outputs/
+notebook/output/processing_bridge.json
+processing/WeatherVersions/data/live_poem.json

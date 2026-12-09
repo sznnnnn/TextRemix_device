@@ -1,0 +1,18 @@
+{
+  "emotionScore": 50,
+  "mood": "GENTLE",
+  "temperatureC": 27.200000762939453,
+  "humidityRH": 65,
+  "simulated": true,
+  "version": "POEM SHEET",
+  "baselineC": 25.700000762939453,
+  "poem": [
+    "he spread a soft skin by the fire.",
+    "the voice."
+  ],
+  "typingCharsPerSecond": 13,
+  "weather": "CLOUD",
+  "width": 384,
+  "font": "Bohemian Typewriter",
+  "height": 180
+}

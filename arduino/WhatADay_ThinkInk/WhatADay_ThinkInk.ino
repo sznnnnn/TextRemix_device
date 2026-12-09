@@ -35,6 +35,7 @@ void sendSample() {
   Serial.println('}');
 }
 
+// Screen setup
 void startDisplay() {
   if (displayReady) return;
   display.begin(THINKINK_QUADCOLOR);
@@ -49,7 +50,7 @@ void showTestPattern() {
   display.setTextColor(EPD_BLACK);
   display.setTextSize(2);
   display.setCursor(16, 16);
-  display.print(F("Weather Poetry / ThinkInk"));
+  display.print(F("What a Day / ThinkInk"));
   for (int band = 1; band < 4; band++) {
     display.fillRect(band * (FrameWidth / 4), 52, FrameWidth / 4,
                      FrameHeight - 52, palette[band]);
@@ -74,7 +75,6 @@ bool readRow(uint8_t *row) {
 }
 
 void receiveFrame() {
-  // Request each row separately so the USB receive buffer stays bounded.
   for (uint16_t y = 0; y < FrameHeight; y++) {
     Serial.write('R');
     if (!readRow(frame[y])) {
@@ -100,6 +100,7 @@ void setup() {
   Serial.begin(115200);
 }
 
+// USB 
 void loop() {
   switch (Serial.read()) {
     case 'T': sendSample(); break;

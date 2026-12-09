@@ -1,0 +1,21 @@
+{
+  "emotionScore": 50,
+  "mood": "GENTLE",
+  "temperatureC": 27.200000762939453,
+  "humidityRH": 65,
+  "simulated": true,
+  "version": "POEM SHEET",
+  "baselineC": 25.700000762939453,
+  "poem": [
+    "was safe!",
+    "the hunters!",
+    "his lazy spirit,",
+    "the fire called so long?",
+    "great confusion"
+  ],
+  "typingCharsPerSecond": 13,
+  "weather": "RAIN",
+  "width": 384,
+  "font": "Oceanside Typewriter",
+  "height": 180
+}

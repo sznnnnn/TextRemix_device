@@ -1,4 +1,4 @@
 {
-  "manifest_path": "../../notebook/two_approaches_output/processing_bridge.json",
-  "serial_port": ""
+  "manifest_path": "../../notebook/output/processing_bridge.json",
+  "serial_port": "/dev/cu.usbmodem1101"
 }

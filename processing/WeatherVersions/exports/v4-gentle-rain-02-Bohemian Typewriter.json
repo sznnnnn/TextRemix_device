@@ -1,0 +1,21 @@
+{
+  "emotionScore": 50,
+  "mood": "GENTLE",
+  "temperatureC": 27.200000762939453,
+  "humidityRH": 65,
+  "simulated": true,
+  "version": "POEM SHEET",
+  "baselineC": 25.700000762939453,
+  "poem": [
+    "a cozy,",
+    "he seized the pudding stick",
+    "of the North Lodge",
+    "his voice would paint the bodies?",
+    "could not climb?"
+  ],
+  "typingCharsPerSecond": 13,
+  "weather": "RAIN",
+  "width": 384,
+  "font": "Bohemian Typewriter",
+  "height": 180
+}
